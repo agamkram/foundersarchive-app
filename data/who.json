@@ -1,0 +1,416 @@
+{
+  "authorshipNote": "Traditional assignments follow Madison’s 1818 Gideon list: Jay wrote 2–5 and 64; Madison wrote 10, 14, 18–20, 37–58, and 62–63; Hamilton wrote the rest. Papers 18–20, 49–58, and 62–63 are marked disputed because Hamilton’s 1802 Hopkins list claimed them.",
+  "disputed": [
+    18,
+    19,
+    20,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    62,
+    63
+  ],
+  "jay": [
+    2,
+    3,
+    4,
+    5,
+    64
+  ],
+  "madison": [
+    10,
+    14,
+    18,
+    19,
+    20,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    62,
+    63
+  ],
+  "hamilton": "the rest",
+  "delegates": [
+    {
+      "name": "Abraham Baldwin",
+      "state": "Georgia",
+      "signed": true
+    },
+    {
+      "name": "Richard Bassett",
+      "state": "Delaware",
+      "signed": true
+    },
+    {
+      "name": "Gunning Bedford Jr.",
+      "state": "Delaware",
+      "signed": true
+    },
+    {
+      "name": "John Blair",
+      "state": "Virginia",
+      "signed": true
+    },
+    {
+      "name": "William Blount",
+      "state": "North Carolina",
+      "signed": true
+    },
+    {
+      "name": "David Brearley",
+      "state": "New Jersey",
+      "signed": true
+    },
+    {
+      "name": "Jacob Broom",
+      "state": "Delaware",
+      "signed": true
+    },
+    {
+      "name": "Pierce Butler",
+      "state": "South Carolina",
+      "signed": true
+    },
+    {
+      "name": "Daniel Carroll",
+      "state": "Maryland",
+      "signed": true
+    },
+    {
+      "name": "George Clymer",
+      "state": "Pennsylvania",
+      "signed": true
+    },
+    {
+      "name": "William Richardson Davie",
+      "state": "North Carolina",
+      "signed": false
+    },
+    {
+      "name": "Jonathan Dayton",
+      "state": "New Jersey",
+      "signed": true
+    },
+    {
+      "name": "John Dickinson",
+      "state": "Delaware",
+      "signed": true
+    },
+    {
+      "name": "Oliver Ellsworth",
+      "state": "Connecticut",
+      "signed": false
+    },
+    {
+      "name": "William Few",
+      "state": "Georgia",
+      "signed": true
+    },
+    {
+      "name": "Thomas Fitzsimons",
+      "state": "Pennsylvania",
+      "signed": true
+    },
+    {
+      "name": "Benjamin Franklin",
+      "state": "Pennsylvania",
+      "signed": true
+    },
+    {
+      "name": "Nicholas Gilman",
+      "state": "New Hampshire",
+      "signed": true
+    },
+    {
+      "name": "Nathaniel Gorham",
+      "state": "Massachusetts",
+      "signed": true
+    },
+    {
+      "name": "Alexander Hamilton",
+      "state": "New York",
+      "signed": true
+    },
+    {
+      "name": "William Houston",
+      "state": "New Jersey",
+      "signed": false
+    },
+    {
+      "name": "William Houstoun",
+      "state": "Georgia",
+      "signed": false
+    },
+    {
+      "name": "Jared Ingersoll",
+      "state": "Pennsylvania",
+      "signed": true
+    },
+    {
+      "name": "Daniel of St. Thomas Jenifer",
+      "state": "Maryland",
+      "signed": true
+    },
+    {
+      "name": "William Samuel Johnson",
+      "state": "Connecticut",
+      "signed": true
+    },
+    {
+      "name": "Rufus King",
+      "state": "Massachusetts",
+      "signed": true
+    },
+    {
+      "name": "John Langdon",
+      "state": "New Hampshire",
+      "signed": true
+    },
+    {
+      "name": "John Lansing Jr.",
+      "state": "New York",
+      "signed": false
+    },
+    {
+      "name": "William Livingston",
+      "state": "New Jersey",
+      "signed": true
+    },
+    {
+      "name": "James McClurg",
+      "state": "Virginia",
+      "signed": false
+    },
+    {
+      "name": "James McHenry",
+      "state": "Maryland",
+      "signed": true
+    },
+    {
+      "name": "James Madison Jr.",
+      "state": "Virginia",
+      "signed": true
+    },
+    {
+      "name": "Alexander Martin",
+      "state": "North Carolina",
+      "signed": false
+    },
+    {
+      "name": "Luther Martin",
+      "state": "Maryland",
+      "signed": false
+    },
+    {
+      "name": "George Mason",
+      "state": "Virginia",
+      "signed": false
+    },
+    {
+      "name": "John Francis Mercer",
+      "state": "Maryland",
+      "signed": false
+    },
+    {
+      "name": "Thomas Mifflin",
+      "state": "Pennsylvania",
+      "signed": true
+    },
+    {
+      "name": "Gouverneur Morris",
+      "state": "Pennsylvania",
+      "signed": true
+    },
+    {
+      "name": "Robert Morris",
+      "state": "Pennsylvania",
+      "signed": true
+    },
+    {
+      "name": "William Paterson",
+      "state": "New Jersey",
+      "signed": true
+    },
+    {
+      "name": "William Pierce",
+      "state": "Georgia",
+      "signed": false
+    },
+    {
+      "name": "Charles Pinckney",
+      "state": "South Carolina",
+      "signed": true
+    },
+    {
+      "name": "Charles Cotesworth Pinckney",
+      "state": "South Carolina",
+      "signed": true
+    },
+    {
+      "name": "Edmund Randolph",
+      "state": "Virginia",
+      "signed": false
+    },
+    {
+      "name": "George Read",
+      "state": "Delaware",
+      "signed": true
+    },
+    {
+      "name": "John Rutledge",
+      "state": "South Carolina",
+      "signed": true
+    },
+    {
+      "name": "Roger Sherman",
+      "state": "Connecticut",
+      "signed": true
+    },
+    {
+      "name": "Richard Dobbs Spaight",
+      "state": "North Carolina",
+      "signed": true
+    },
+    {
+      "name": "Caleb Strong",
+      "state": "Massachusetts",
+      "signed": false
+    },
+    {
+      "name": "George Washington",
+      "state": "Virginia",
+      "signed": true
+    },
+    {
+      "name": "Hugh Williamson",
+      "state": "North Carolina",
+      "signed": true
+    },
+    {
+      "name": "James Wilson",
+      "state": "Pennsylvania",
+      "signed": true
+    },
+    {
+      "name": "George Wythe",
+      "state": "Virginia",
+      "signed": false
+    },
+    {
+      "name": "Robert Yates",
+      "state": "New York",
+      "signed": false
+    },
+    {
+      "name": "Elbridge Gerry",
+      "state": "Massachusetts",
+      "signed": false
+    }
+  ],
+  "ratifications": [
+    {
+      "state": "Delaware",
+      "date": "1787-12-07",
+      "note": "1st",
+      "vote": "30–0"
+    },
+    {
+      "state": "Pennsylvania",
+      "date": "1787-12-12",
+      "note": "2nd",
+      "vote": "46–23"
+    },
+    {
+      "state": "New Jersey",
+      "date": "1787-12-18",
+      "note": "3rd",
+      "vote": "38–0"
+    },
+    {
+      "state": "Georgia",
+      "date": "1788-01-02",
+      "note": "4th",
+      "vote": "26–0"
+    },
+    {
+      "state": "Connecticut",
+      "date": "1788-01-09",
+      "note": "5th",
+      "vote": "128–40"
+    },
+    {
+      "state": "Massachusetts",
+      "date": "1788-02-06",
+      "note": "6th",
+      "vote": "187–168"
+    },
+    {
+      "state": "Maryland",
+      "date": "1788-04-28",
+      "note": "7th",
+      "vote": "63–11"
+    },
+    {
+      "state": "South Carolina",
+      "date": "1788-05-23",
+      "note": "8th",
+      "vote": "149–73"
+    },
+    {
+      "state": "New Hampshire",
+      "date": "1788-06-21",
+      "note": "9th — the Constitution takes effect among the ratifying states",
+      "vote": "57–47"
+    },
+    {
+      "state": "Virginia",
+      "date": "1788-06-25",
+      "note": "10th",
+      "vote": "89–79"
+    },
+    {
+      "state": "New York",
+      "date": "1788-07-26",
+      "note": "11th",
+      "vote": "30–27"
+    },
+    {
+      "state": "North Carolina",
+      "date": "1789-11-21",
+      "note": "12th",
+      "vote": "194–77"
+    },
+    {
+      "state": "Rhode Island",
+      "date": "1790-05-29",
+      "note": "13th",
+      "vote": "34–32"
+    }
+  ]
+}

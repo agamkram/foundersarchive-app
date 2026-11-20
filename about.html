@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121518" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Founders Archive" />
+  <meta name="description" content="How Founders Archive is put together, and where the texts come from." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mark Maga" />
+  <meta property="og:title" content="About — Founders Archive" />
+  <meta property="og:description" content="How Founders Archive is put together, and where the texts come from." />
+  <meta property="og:url" content="https://foundersarchive.markmaga.com/about.html" />
+  <meta property="og:image" content="https://foundersarchive.markmaga.com/icon-512.png?v=1" />
+  <title>About — Founders Archive</title>
+  <link rel="canonical" href="https://foundersarchive.markmaga.com/about.html" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="favicon.ico?v=1" sizes="32x32" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
+  <script>
+    (function () {
+      try {
+        var host = location.hostname || "";
+        var local = host === "localhost" || host === "127.0.0.1" || /^\d+\.\d+\.\d+\.\d+$/.test(host);
+        if (local && navigator.serviceWorker) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            regs.forEach(function (reg) { reg.unregister(); });
+          });
+        }
+        var saved = localStorage.getItem("fa-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+          document.querySelector('meta[name="theme-color"]').setAttribute(
+            "content",
+            saved === "light" ? "#e8eaed" : "#121518"
+          );
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Michroma&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <div class="wrap about-page">
+    <header class="chrome">
+      <div class="title-row">
+        <h1 class="brand">Founders Archive</h1>
+      </div>
+      <div class="header-actions">
+        <a class="about-link btn" href="./">Back</a>
+      </div>
+    </header>
+
+    <section class="about-block">
+      <h2>What this is</h2>
+      <p>A reader for the public-domain founding texts: the Declaration, the Articles of Confederation, the Constitution and its amendments, the eighty-five Federalist essays, a core set of Anti-Federalist replies, and day-by-day Convention notes.</p>
+      <p>The list is the whole archive, in date order. In busy years the headings tighten to months. Search and source chips stay on that list.</p>
+    </section>
+
+    <section class="about-block">
+      <h2>Sources</h2>
+      <p>Transcriptions come from the National Archives (charters and amendments), Yale’s Avalon Project (Federalist essays, Madison’s notes, Yates, Hamilton’s scraps), and Teaching American History for Anti-Federalist newspaper essays Avalon does not host. All of it is public domain. Each card names the source and links out.</p>
+    </section>
+
+    <section class="about-block">
+      <h2>Authorship</h2>
+      <p>Federalist assignments follow Madison’s 1818 Gideon list. Papers 18–20, 49–58, and 62–63 are marked disputed because Hamilton’s 1802 Hopkins list claimed them.</p>
+    </section>
+
+    <section class="about-block">
+      <h2>Then / now</h2>
+      <p>Twelve famous cases sit next to the clause they later touched. The pairing is descriptive. It is not a score, and it is not the last word on original meaning.</p>
+    </section>
+
+    <section class="about-block">
+      <h2>Limits</h2>
+      <p>One-line summaries are ours. So are the FAQ pairings and the glossary. Convention day cards stack whoever wrote that day: Madison when he did, Yates and Hamilton when they did. William Jackson’s official journal is not in this bake yet. Luther Martin’s <em>Genuine Information</em> is a pamphlet, not a day card.</p>
+      <p>A Mark Maga app. <a href="https://markmaga.com/">markmaga.com</a></p>
+    </section>
+  </div>
+</body>
+</html>

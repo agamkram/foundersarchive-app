@@ -1,0 +1,124 @@
+{
+  "items": [
+    {
+      "id": "attainder",
+      "term": "attainder",
+      "def": "A legislative act that declares a person guilty and inflicts punishment without a trial. The Constitution forbids bills of attainder."
+    },
+    {
+      "id": "bill-of-attainder",
+      "term": "bill of attainder",
+      "def": "A law that names a person or group and punishes them. Article I bans them for Congress and the states."
+    },
+    {
+      "id": "capitation",
+      "term": "capitation",
+      "def": "A head tax: so much per person. Direct taxes, including capitations, had to be apportioned among the states until the Sixteenth Amendment."
+    },
+    {
+      "id": "compact",
+      "term": "compact",
+      "def": "A binding agreement among political bodies. The Articles of Confederation were a compact of states."
+    },
+    {
+      "id": "confederation",
+      "term": "confederation",
+      "def": "A league of sovereign states. The 1777–1789 government was one; opponents of the 1787 plan said the new system was a consolidation, not a confederacy."
+    },
+    {
+      "id": "consolidation",
+      "term": "consolidation",
+      "def": "Anti-Federalist word for melting the states into one national government."
+    },
+    {
+      "id": "electors",
+      "term": "electors",
+      "def": "The people who cast a state’s votes for president. Also, in Article I, the voters who choose the House."
+    },
+    {
+      "id": "emolument",
+      "term": "emolument",
+      "def": "Profit or pay from an office. The emoluments clauses limit gifts and extra pay tied to office."
+    },
+    {
+      "id": "energy",
+      "term": "energy",
+      "def": "Publius’s word for vigor in government — especially in the executive — enough to act, not so much as to swallow liberty."
+    },
+    {
+      "id": "ex-post-facto",
+      "term": "ex post facto",
+      "def": "A law that makes past conduct criminal, or raises the penalty after the fact. The Constitution forbids such laws in the criminal field."
+    },
+    {
+      "id": "faction",
+      "term": "faction",
+      "def": "Madison’s word in Federalist 10 for a group, majority or minority, united by a passion or interest adverse to the rights of others or to the public good."
+    },
+    {
+      "id": "federal",
+      "term": "federal",
+      "def": "A government that is partly national and partly a league of states. Federalist 39 is the classic attempt to sort which parts are which."
+    },
+    {
+      "id": "habeas-corpus",
+      "term": "habeas corpus",
+      "def": "A writ that forces the jailer to bring the prisoner before a judge. Article I says it may be suspended only in rebellion or invasion."
+    },
+    {
+      "id": "impeachment",
+      "term": "impeachment",
+      "def": "The House’s accusation of a civil officer; the Senate tries the charge. Conviction removes the person from office."
+    },
+    {
+      "id": "letters-of-marque",
+      "term": "letters of marque",
+      "def": "A government license to a private ship to attack enemy vessels. A listed power of Congress."
+    },
+    {
+      "id": "militia",
+      "term": "militia",
+      "def": "The citizen military of the states, later organized by federal statute. The Second Amendment’s preface names a well regulated militia."
+    },
+    {
+      "id": "necessary-and-proper",
+      "term": "necessary and proper",
+      "def": "Article I, Section 8, last clause. Congress may make laws needed to carry out its listed powers. How wide “necessary” runs is the old fight."
+    },
+    {
+      "id": "negative",
+      "term": "negative",
+      "def": "Eighteenth-century word for a veto. The Convention debated an executive negative on bills, and a national negative on state laws."
+    },
+    {
+      "id": "publius",
+      "term": "Publius",
+      "def": "The shared pen name of Hamilton, Madison, and Jay in The Federalist."
+    },
+    {
+      "id": "quorum",
+      "term": "quorum",
+      "def": "The number of members who must be present to do business. A majority of each house, unless the Constitution says otherwise."
+    },
+    {
+      "id": "republic",
+      "term": "republic",
+      "def": "A government in which the people elect others to rule, as Publius uses the word — opposed to a direct democracy."
+    },
+    {
+      "id": "suffrage",
+      "term": "suffrage",
+      "def": "The right to vote. The original Constitution mostly left voter qualifications to the states."
+    },
+    {
+      "id": "three-fifths",
+      "term": "three-fifths",
+      "def": "Article I’s rule that three-fifths of “all other persons” — enslaved people — counted toward representation and direct taxes. Repealed in effect by the Fourteenth Amendment."
+    },
+    {
+      "id": "well-regulated",
+      "term": "well regulated",
+      "def": "In 1787 usage, well ordered or well disciplined — not “heavily restricted” in the modern statutory sense."
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "items": [
+    {
+      "id": "marbury",
+      "case": "Marbury v. Madison",
+      "year": 1803,
+      "cite": "5 U.S. 137",
+      "clauseId": "art-3-1",
+      "clauseLabel": "Article III, Section 1",
+      "then": "The judicial power of the United States is vested in one Supreme Court and in such inferior courts as Congress may ordain.",
+      "now": "The Court held that it could refuse to give effect to an act of Congress that conflicted with the Constitution."
+    },
+    {
+      "id": "mcculloch",
+      "case": "McCulloch v. Maryland",
+      "year": 1819,
+      "cite": "17 U.S. 316",
+      "clauseId": "art-1-8-18",
+      "clauseLabel": "Article I, Section 8, Necessary and Proper",
+      "then": "Congress may make all laws necessary and proper for carrying into execution its listed powers.",
+      "now": "The Court upheld a national bank and barred Maryland from taxing it, reading the clause as a grant of means, not a trap."
+    },
+    {
+      "id": "gibbons",
+      "case": "Gibbons v. Ogden",
+      "year": 1824,
+      "cite": "22 U.S. 1",
+      "clauseId": "art-1-8-3",
+      "clauseLabel": "Article I, Section 8, Commerce",
+      "then": "Congress may regulate commerce with foreign nations, among the states, and with the Indian tribes.",
+      "now": "The Court read “commerce among the states” to reach navigation, and a federal coasting license beat a state steamboat monopoly."
+    },
+    {
+      "id": "barron",
+      "case": "Barron v. Baltimore",
+      "year": 1833,
+      "cite": "32 U.S. 243",
+      "clauseId": "amdt-5",
+      "clauseLabel": "Fifth Amendment",
+      "then": "The Bill of Rights, as written, binds the federal government.",
+      "now": "The Court held that the Fifth Amendment’s takings clause did not apply to the states. Later cases used the Fourteenth Amendment to apply most of the Bill of Rights to the states."
+    },
+    {
+      "id": "wickard",
+      "case": "Wickard v. Filburn",
+      "year": 1942,
+      "cite": "317 U.S. 111",
+      "clauseId": "art-1-8-3",
+      "clauseLabel": "Article I, Section 8, Commerce",
+      "then": "Congress may regulate commerce among the states.",
+      "now": "The Court held that wheat grown and consumed on a farm could still be reached, because in the aggregate it affected the interstate market."
+    },
+    {
+      "id": "youngstown",
+      "case": "Youngstown Sheet & Tube Co. v. Sawyer",
+      "year": 1952,
+      "cite": "343 U.S. 579",
+      "clauseId": "art-2-1",
+      "clauseLabel": "Article II, Section 1",
+      "then": "The executive power is vested in a President of the United States.",
+      "now": "The Court blocked President Truman’s seizure of the steel mills. Jackson’s concurrence sorted presidential power by whether Congress had spoken."
+    },
+    {
+      "id": "brown",
+      "case": "Brown v. Board of Education",
+      "year": 1954,
+      "cite": "347 U.S. 483",
+      "clauseId": "amdt-14",
+      "clauseLabel": "Fourteenth Amendment, Equal Protection",
+      "then": "No state shall deny to any person the equal protection of the laws.",
+      "now": "The Court held that segregated public schools were inherently unequal, and overturned Plessy v. Ferguson’s separate-but-equal rule in that setting."
+    },
+    {
+      "id": "sullivan",
+      "case": "New York Times Co. v. Sullivan",
+      "year": 1964,
+      "cite": "376 U.S. 254",
+      "clauseId": "amdt-1",
+      "clauseLabel": "First Amendment",
+      "then": "Congress shall make no law abridging the freedom of speech or of the press.",
+      "now": "The Court held that a public official must prove actual malice to win a libel suit over a criticism of official conduct."
+    },
+    {
+      "id": "miranda",
+      "case": "Miranda v. Arizona",
+      "year": 1966,
+      "cite": "384 U.S. 436",
+      "clauseId": "amdt-5",
+      "clauseLabel": "Fifth Amendment",
+      "then": "No person shall be compelled in any criminal case to be a witness against himself.",
+      "now": "The Court required warnings before custodial interrogation if the statements are to be used at trial."
+    },
+    {
+      "id": "brandenburg",
+      "case": "Brandenburg v. Ohio",
+      "year": 1969,
+      "cite": "395 U.S. 444",
+      "clauseId": "amdt-1",
+      "clauseLabel": "First Amendment",
+      "then": "Congress shall make no law abridging the freedom of speech.",
+      "now": "The Court held that advocacy may be punished only where it is directed to inciting imminent lawless action and is likely to produce it."
+    },
+    {
+      "id": "lopez",
+      "case": "United States v. Lopez",
+      "year": 1995,
+      "cite": "514 U.S. 549",
+      "clauseId": "art-1-8-3",
+      "clauseLabel": "Article I, Section 8, Commerce",
+      "then": "Congress may regulate commerce among the states.",
+      "now": "The Court struck down a federal ban on guns near schools as beyond the commerce power, the first such limit in decades."
+    },
+    {
+      "id": "heller",
+      "case": "District of Columbia v. Heller",
+      "year": 2008,
+      "cite": "554 U.S. 570",
+      "clauseId": "amdt-2",
+      "clauseLabel": "Second Amendment",
+      "then": "A well regulated militia, being necessary to the security of a free state, the right of the people to keep and bear arms, shall not be infringed.",
+      "now": "The Court held that the Second Amendment protects an individual right to keep a handgun in the home for self-defense, independent of militia service."
+    }
+  ]
+}
