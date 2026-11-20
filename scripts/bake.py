@@ -42,7 +42,7 @@ STOP = set(
 
 class HTMLText(HTMLParser):
     BLOCK = {"p", "div", "h1", "h2", "h3", "h4", "tr", "li", "br", "hr", "blockquote"}
-    SKIP = {"script", "style", "nav", "noscript", "svg"}
+    SKIP = {"script", "style", "nav", "noscript", "svg", "footer", "header"}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -127,13 +127,185 @@ def search_blob(*parts: str) -> str:
 
 def first_sentence(text: str, limit: int = 160) -> str:
     t = re.sub(r"\s+", " ", text).strip()
+    t = re.sub(r" +,", ",", t)
     if not t:
         return ""
-    m = re.search(r"(.+?[.!?])\s", t + " ")
+    t = re.sub(
+        r"^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+"
+        r"(May|June|July|August|September)\s+\d{1,2},?\s*1787\.?\s*",
+        "",
+        t,
+        flags=re.I,
+    ).strip() or t
+    m = re.search(
+        r"(.+?(?<!\bMr)(?<!\bMR)(?<!\bMrs)(?<!\bMs)(?<!\bDr)(?<!\bDocr)(?<!\bGen)(?<!\bCol)(?<!\bSt)(?<!\bMassts)(?<!\bMessrs)[.!?])(?:\s|$)",
+        t + " ",
+    )
     s = m.group(1) if m else t
     if len(s) > limit:
         s = s[: limit - 1].rsplit(" ", 1)[0] + "…"
     return s
+
+
+AVALON_NAV_RE = re.compile(
+    r"Avalon Home\s+Document\s*Collections\s+Ancient\s+4000bce[\s\S]*?21st Century\s+2000\s*-?\s*(?:©\s*2008)?",
+    re.I,
+)
+NARA_CUTS = (
+    "Read a Transcript in Spanish",
+    "How can I visit",
+    "Shop the National Archives",
+    "Shop the Archives",
+    "NationalArchivesStore",
+    "This page was last reviewed",
+    "Back to Main",
+    "Back to Constitution Main Page",
+    "For biographies of the non-signing",
+    "About the Bill of Rights",
+    "Amendments 11-27",
+    "On This Page",
+    "\nSnippet\n",
+    "<footer",
+)
+AMENDMENT_FALLBACKS = {
+    18: (
+        "Amendment XVIII\n\n"
+        "Passed by Congress December 18, 1917. Ratified January 16, 1919. Repealed by Amendment XXI.\n\n"
+        "Section 1. After one year from the ratification of this article the manufacture, sale, or "
+        "transportation of intoxicating liquors within, the importation thereof into, or the exportation "
+        "thereof from the United States and all territory subject to the jurisdiction thereof for beverage "
+        "purposes is hereby prohibited.\n\n"
+        "Section 2. The Congress and the several States shall have concurrent power to enforce this article "
+        "by appropriate legislation.\n\n"
+        "Section 3. This article shall be inoperative unless it shall have been ratified as an amendment to "
+        "the Constitution by the legislatures of the several States, as provided in the Constitution, within "
+        "seven years from the date of the submission hereof to the States by the Congress."
+    ),
+    21: (
+        "Amendment XXI\n\n"
+        "Passed by Congress February 20, 1933. Ratified December 5, 1933.\n\n"
+        "Section 1. The eighteenth article of amendment to the Constitution of the United States is hereby repealed.\n\n"
+        "Section 2. The transportation or importation into any State, Territory, or possession of the United "
+        "States for delivery or use therein of intoxicating liquors, in violation of the laws thereof, is hereby prohibited.\n\n"
+        "Section 3. This article shall be inoperative unless it shall have been ratified as an amendment to the "
+        "Constitution by conventions in the several States, as provided in the Constitution, within seven years "
+        "from the date of the submission hereof to the States by the Congress."
+    ),
+    26: (
+        "Amendment XXVI\n\n"
+        "Passed by Congress March 23, 1971. Ratified July 1, 1971.\n\n"
+        "Section 1. The right of citizens of the United States, who are eighteen years of age or older, to vote "
+        "shall not be denied or abridged by the United States or by any State on account of age.\n\n"
+        "Section 2. The Congress shall have power to enforce this article by appropriate legislation."
+    ),
+}
+
+
+def clean_text(text: str) -> str:
+    """Strip host chrome that survives HTML extraction."""
+    if not text:
+        return ""
+    t = (
+        text.replace("\r\n", "\n")
+        .replace("\r", "\n")
+        .replace("\xa0", " ")
+        .replace("\u200b", "")
+    )
+    t = re.sub(r'id="mw-content-text"[^>]*>', "", t)
+    t = AVALON_NAV_RE.sub("\n", t)
+    t = re.sub(r"©\s*2008[\s\S]*$", "", t)
+    t = re.sub(r"Lillian Goldman[\s\S]*$", "", t, flags=re.I)
+    t = re.sub(r"\n(?:Previous Document\s*)?(?:Contents\s*)?(?:Next Document)\s*", "\n", t, flags=re.I)
+    t = re.sub(r"\nMadison Debates Contents\s*", "\n", t, flags=re.I)
+    t = re.sub(r"\s*Return to the Text", "", t)
+    if re.match(r"Edited and introduced by", t):
+        m = re.search(r"\nDocument\n", t)
+        if m:
+            t = t[m.end() :]
+    t = t.lstrip()
+    t = re.sub(r"^Document:?\n+", "", t)
+    t = re.sub(r"^Source: Herbert J\. Storing.*\n+", "", t)
+    t = re.sub(r"^Source: The Complete Anti-Federalist.*\n+", "", t)
+    t = re.sub(r"\nSource: The Complete Anti-Federalist[\s\S]*$", "", t)
+    fn = re.search(r"\nFootnotes\n", t)
+    if fn and fn.start() > 400:
+        t = t[: fn.start()]
+    obj = t.find("OBJECTIONS TO THIS CONSTITUTION")
+    if obj > 0:
+        t = t[obj:]
+    pd = t.find("This work is in the public domain")
+    if pd > 400:
+        t = t[:pd]
+    if t.startswith("Display Content") or "Digital History ID" in t[:500]:
+        m = re.search(r"\nDocument:\s*", t)
+        if m:
+            t = t[m.end() :]
+        t = re.sub(r"\nCopyright \d+ Digital History[\s\S]*$", "", t)
+    for needle in NARA_CUTS:
+        k = t.find(needle)
+        if k > 80:
+            t = t[:k]
+    t = re.sub(r"^Madison Debates\s*", "", t)
+    t = re.sub(r"^(May|June|July|August|September) \d+\s*\n+", "", t)
+    t = re.sub(r"\[\s*\]", "", t)
+    t = re.sub(r"<[^>]+>", "", t)
+    t = re.sub(r"[ \t]+", " ", t)
+    t = re.sub(r" +,", ",", t)
+    t = re.sub(r" *\n *", "\n", t)
+    t = re.sub(r"\n{3,}", "\n\n", t)
+    return t.strip()
+
+
+def looks_like_chrome(s: str) -> bool:
+    low = (s or "").lower()
+    if not low.strip():
+        return True
+    return any(
+        x in low
+        for x in (
+            "avalon home",
+            "madison debates",
+            "document collections",
+            "4000bce",
+            "shop the",
+        )
+    )
+
+
+def repair_amendment(n: int, body: str) -> str:
+    body = clean_text(body)
+    fb = AMENDMENT_FALLBACKS.get(n)
+    if not fb:
+        return body
+    low = body.lower()
+    if n == 18 and ("section 1" not in low or len(body) < 200):
+        return fb
+    if n == 21 and "eighteenth article of amendment" not in low:
+        return fb
+    if n == 26 and "eighteen years of age" not in low:
+        return fb
+    return body
+
+
+def clean_doc(doc: dict) -> dict:
+    if doc.get("text"):
+        doc["text"] = clean_text(doc["text"])
+    sub = doc.get("subtitle") or ""
+    if sub and ("avalon" in sub.lower() or "document collections" in sub.lower()):
+        doc["subtitle"] = ""
+    for src in doc.get("sources") or []:
+        src["text"] = clean_text(src.get("text") or "")
+    if doc.get("sources"):
+        doc["text"] = doc["sources"][0]["text"]
+    if doc.get("kind") == "amendment":
+        n = int(doc["id"].split("-")[1])
+        doc["title"] = f"Amendment {n}"
+        doc["text"] = repair_amendment(n, doc.get("text") or "")
+    if doc.get("kind") == "convention":
+        doc["summary"] = first_sentence(doc.get("text") or "", 180)
+        if looks_like_chrome(doc["summary"]):
+            doc["summary"] = "Notes of the sitting."
+    return attach_search(doc)
 
 
 def slice_between(html: str, start: str, end_pats: list[str]) -> str:
@@ -152,9 +324,15 @@ def nara_body(html: str, start: str) -> str:
     chunk = slice_between(
         html,
         start,
-        ["This page was last reviewed", 'id="page-footer"', "last-update"],
+        [
+            "This page was last reviewed",
+            'id="page-footer"',
+            "last-update",
+            "Shop the National Archives",
+            "Read a Transcript in Spanish",
+        ],
     )
-    return html_text(chunk)
+    return clean_text(html_text(chunk))
 
 
 def fed_author(n: int) -> str:
@@ -216,7 +394,10 @@ def parse_federalist(n: int, html: str) -> dict | None:
         subject = first_sentence(text, 80)
     body_i = text.lower().find("to the people of the state of new york")
     body = text[body_i:] if body_i >= 0 else text
+    body = clean_text(body)
     body = re.sub(r"\nPUBLIUS\.?\s*$", "\n\nPUBLIUS.", body.strip())
+    if "avalon" in subject.lower() or "document collections" in subject.lower():
+        subject = ""
     if len(body) < 200:
         return None
     return {
@@ -247,7 +428,7 @@ def parse_madison_day(iso: str, html: str) -> str:
     text = html_text(chunk if len(chunk) > 80 else html)
     text = re.sub(r"FN\d+", "", text)
     text = re.sub(r"\[\s*FN[^\]]*\]", "", text)
-    return text.strip()
+    return clean_text(text)
 
 
 def split_yates(html: str) -> dict[str, str]:
@@ -291,7 +472,14 @@ def split_hamilton(html: str) -> dict[str, str]:
 
 def parse_anti(html: str) -> str:
     if 'id="mw-content-text"' in html:
-        chunk = slice_between(html, 'id="mw-content-text"', ['id="catlinks"', "Retrieved from"])
+        i = html.find('id="mw-content-text"')
+        gt = html.find(">", i)
+        chunk = html[gt + 1 :] if gt > i else html[i:]
+        for end in ('id="catlinks"', "Retrieved from"):
+            j = chunk.find(end)
+            if j > 0:
+                chunk = chunk[:j]
+                break
     elif "<article" in html:
         i = html.find("<article")
         j = html.find("</article>", i + 1)
@@ -311,13 +499,13 @@ def parse_anti(html: str) -> str:
         k = text.find(needle)
         if k > 400:
             text = text[:k]
-    return text.strip()
+    return clean_text(text)
 
 
 def amendment_docs(html: str, kind_label: str, source_url: str) -> list[dict]:
     text = nara_body(html, "AMENDMENT") if re.search(r"AMENDMENT\s+I\b", html, re.I) else html_text(html)
     numeral = "XXVII|XXVI|XXV|XXIV|XXIII|XXII|XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I"
-    pat = re.compile(rf"AMENDMENT\s+({numeral}|\d+)\b", re.I)
+    pat = re.compile(rf"(?im)^(?:AMENDMENT|Amendment)\s+({numeral}|\d+)\.?\s*$")
     matches = list(pat.finditer(text))
     docs = []
     roman = {
@@ -370,11 +558,7 @@ def amendment_docs(html: str, kind_label: str, source_url: str) -> list[dict]:
         n = roman.get(label) or (int(label) if label.isdigit() else None)
         if not n:
             continue
-        body = text[m.start() : end].strip()
-        for junk in ("Shop the Archives", "NationalArchivesStore", "This page was last reviewed"):
-            k = body.find(junk)
-            if k > 40:
-                body = body[:k].strip()
+        body = repair_amendment(n, text[m.start() : end])
         if len(body) < 80:
             continue
         docs.append(
@@ -617,14 +801,27 @@ def write_json(name: str, payload) -> None:
     print(f"wrote {path.relative_to(ROOT)}", flush=True)
 
 
+def clean_only() -> int:
+    path = DATA / "documents.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    docs = [clean_doc(d) for d in payload["documents"]]
+    payload["documents"] = docs
+    payload["meta"]["n"] = len(docs)
+    write_json("documents.json", payload)
+    print(f"cleaned {len(docs)} documents", flush=True)
+    return 0
+
+
 def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] in ("--clean-only", "clean"):
+        return clean_only()
     t0 = time.time()
     docs: list[dict] = []
     docs.extend(bake_charters())
     docs.extend(bake_federalist())
     docs.extend(bake_anti())
     docs.extend(bake_convention())
-    docs = [attach_search(d) for d in docs]
+    docs = [clean_doc(d) for d in docs]
     docs.sort(key=lambda d: (d.get("date") or "", d.get("id") or ""))
     write_json(
         "documents.json",

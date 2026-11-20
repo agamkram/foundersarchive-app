@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = 1;
+  var APP_VERSION = 2;
   var THEME_KEY = "fa-theme";
   var STOP = new Set(
     "a an the of to and in for on with at by from as is was be or that this it its are were been being have has had do does did not no nor but if then so than into over after before between through during without within under about against among each every other more most such own same both few many much very can will just also only once here there when where why how what which who whom whose any all shall may must upon their them they our we you his her him she he".split(" ")
@@ -10,12 +10,11 @@
   var MONTHS = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var KIND_LABEL = {
     charter: "Charters",
-    federalist: "Federalist",
-    antifederalist: "Anti-Federalist",
-    convention: "Convention",
     amendment: "Amendments",
+    essay: "Essays",
+    convention: "Convention",
   };
-  var KIND_ORDER = ["charter", "federalist", "antifederalist", "convention", "amendment"];
+  var KIND_ORDER = ["charter", "amendment", "essay", "convention"];
 
   var state = {
     docs: [],
@@ -34,6 +33,7 @@
   };
 
   var main = document.getElementById("main");
+  var wrap = document.getElementById("wrap");
   var banner = document.getElementById("banner");
   var search = document.getElementById("search");
   var filtersEl = document.getElementById("filters");
@@ -77,12 +77,23 @@
     return m + " " + Number(p[2]) + ", " + p[0];
   }
 
+  function dayLabel(iso) {
+    if (!iso) return "";
+    var p = iso.split("-");
+    return (MONTHS[+p[1]] || p[1]) + " " + Number(p[2]);
+  }
+
   function groupLabel(key) {
     if (key.length === 7) {
       var p = key.split("-");
       return (MONTHS[+p[1]] || p[1]) + " " + p[0];
     }
     return key;
+  }
+
+  function chipKind(d) {
+    if (d.kind === "federalist" || d.kind === "antifederalist") return "essay";
+    return d.kind;
   }
 
   function showBanner(msg) {
@@ -132,6 +143,18 @@
     if (location.hash !== next) history.replaceState(null, "", next);
   }
 
+  function goHome() {
+    state.mode = "list";
+    state.focus = null;
+    state.compare = null;
+    state.query = "";
+    state.kinds = new Set();
+    search.value = "";
+    writeHash();
+    render();
+    window.scrollTo(0, 0);
+  }
+
   function applyHash() {
     var p = parseHash();
     state.mode = p.mode;
@@ -144,7 +167,7 @@
     var list = state.docs;
     if (state.kinds.size) {
       list = list.filter(function (d) {
-        return state.kinds.has(d.kind);
+        return state.kinds.has(chipKind(d));
       });
     }
     var q = tokens(state.query).join(" ");
@@ -154,7 +177,7 @@
       });
       if (state.kinds.size) {
         list = list.filter(function (d) {
-          return state.kinds.has(d.kind);
+          return state.kinds.has(chipKind(d));
         });
       }
     } else if (state.query && !q) {
@@ -169,84 +192,93 @@
     return list;
   }
 
-  function groupDocs(docs) {
-    var byYear = {};
+  function byKind(docs, kind) {
+    return docs.filter(function (d) {
+      return chipKind(d) === kind;
+    });
+  }
+
+  function monthBlocks(docs) {
+    var byMonth = {};
     docs.forEach(function (d) {
-      var y = (d.date || "").slice(0, 4) || "undated";
-      (byYear[y] || (byYear[y] = [])).push(d);
+      var m = (d.date || "").slice(0, 7) || "undated";
+      (byMonth[m] || (byMonth[m] = [])).push(d);
     });
-    var years = Object.keys(byYear).sort();
-    var blocks = [];
-    years.forEach(function (y) {
-      var list = byYear[y];
-      if (y !== "undated" && list.length > 8) {
-        var byMonth = {};
-        list.forEach(function (d) {
-          var m = d.date.slice(0, 7);
-          (byMonth[m] || (byMonth[m] = [])).push(d);
-        });
-        Object.keys(byMonth)
-          .sort()
-          .forEach(function (m) {
-            blocks.push({ key: m, label: groupLabel(m), docs: byMonth[m] });
-          });
-      } else {
-        blocks.push({ key: y, label: y === "undated" ? "Undated" : y, docs: list });
-      }
-    });
-    return blocks;
+    return Object.keys(byMonth)
+      .sort()
+      .map(function (m) {
+        return { key: m, label: m === "undated" ? "Undated" : groupLabel(m), docs: byMonth[m] };
+      });
   }
 
   function kindChipBar() {
-    var present = {};
-    state.docs.forEach(function (d) {
-      present[d.kind] = (present[d.kind] || 0) + 1;
-    });
     filtersEl.hidden = false;
-    filtersEl.innerHTML = KIND_ORDER.filter(function (k) {
-      return present[k];
-    })
-      .map(function (k) {
-        var on = !state.kinds.size || state.kinds.has(k);
-        return (
-          '<button type="button" class="chip" data-kind="' +
-          k +
-          '" aria-pressed="' +
-          (state.kinds.has(k) ? "true" : "false") +
-          '">' +
-          esc(KIND_LABEL[k] || k) +
-          " " +
-          present[k] +
-          "</button>"
-        );
-      })
-      .join("");
+    filtersEl.innerHTML = KIND_ORDER.map(function (k) {
+      return (
+        '<button type="button" class="chip" data-kind="' +
+        k +
+        '" aria-pressed="' +
+        (state.kinds.has(k) ? "true" : "false") +
+        '">' +
+        esc(KIND_LABEL[k]) +
+        "</button>"
+      );
+    }).join("");
   }
 
-  function cardHtml(d, open) {
+  function formatText(raw) {
+    var t = String(raw || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+    if (!t) return "";
+    var blocks = t.split(/\n{2,}/).map(function (block) {
+      return block.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+    }).filter(function (lines) { return lines.length; });
+    var html = [];
+    var shortRun = [];
+    function flushShort() {
+      if (!shortRun.length) return;
+      html.push("<p>" + shortRun.map(esc).join("<br>") + "</p>");
+      shortRun = [];
+    }
+    blocks.forEach(function (lines) {
+      var isName = lines.length === 1 && lines[0].length < 48;
+      if (isName) {
+        shortRun.push(lines[0]);
+        return;
+      }
+      flushShort();
+      var short = 0;
+      lines.forEach(function (l) {
+        if (l.length < 90) short += 1;
+      });
+      var inner =
+        lines.length > 1 && short >= lines.length * 0.55
+          ? lines.map(esc).join("<br>")
+          : esc(lines.join(" "));
+      html.push("<p>" + inner + "</p>");
+    });
+    flushShort();
+    return html.join("");
+  }
+
+  function rowHtml(d, open, opts) {
+    opts = opts || {};
     var mark = d.disputed ? '<span class="mark">disputed</span>' : "";
-    var kicker =
-      '<div class="card-kicker"><span>' +
-      esc(prettyDate(d.date)) +
-      "</span><span>" +
-      esc(d.author || "") +
-      "</span></div>";
-    var sub = d.subtitle
-      ? '<p class="card-sum">' + esc(d.subtitle) + "</p>"
-      : '<p class="card-sum">' + esc(d.summary || "") + "</p>";
+    var title = opts.title || d.title;
+    var meta = opts.meta != null ? opts.meta : prettyDate(d.date);
+    var lede = d.summary || "";
     return (
-      '<details class="card" data-id="' +
+      '<details class="row" data-id="' +
       esc(d.id) +
       '"' +
       (open ? " open" : "") +
-      "><summary>" +
-      kicker +
-      '<p class="card-title">' +
-      esc(d.title) +
+      "><summary><div class=\"row-top\"><span class=\"row-title\">" +
+      esc(title) +
       mark +
-      "</p>" +
-      sub +
-      '</summary><div class="card-body" data-body></div></details>'
+      '</span><span class="row-meta">' +
+      esc(meta) +
+      "</span></div>" +
+      (lede ? '<p class="row-lede">' + esc(lede) + "</p>" : "") +
+      '</summary><div class="row-body" data-body></div></details>'
     );
   }
 
@@ -266,7 +298,7 @@
       var tabs = d.sources
         .map(function (s, i) {
           return (
-            '<button type="button" class="mode" data-src="' +
+            '<button type="button" class="tab" data-src="' +
             i +
             '" aria-pressed="' +
             (i === 0 ? "true" : "false") +
@@ -284,12 +316,12 @@
             '" ' +
             (i ? "hidden" : "") +
             ">" +
-            esc(s.text) +
+            formatText(s.text) +
             "</div>"
           );
         })
         .join("");
-      body.innerHTML = src + '<div class="tabs">' + tabs + "</div>" + panes;
+      body.innerHTML = '<div class="tabs">' + tabs + "</div>" + panes + src;
       body.querySelectorAll("[data-src]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var i = btn.getAttribute("data-src");
@@ -303,28 +335,14 @@
       });
       return;
     }
-    body.innerHTML = src + '<div class="doc-text">' + esc(d.text || d.summary || "") + "</div>";
+    body.innerHTML = '<div class="doc-text">' + formatText(d.text || d.summary || "") + "</div>" + src;
   }
 
-  function renderList() {
-    listTools.hidden = false;
-    kindChipBar();
-    var docs = filteredDocs();
-    if (!docs.length) {
-      main.innerHTML = '<p class="empty">Nothing matches.</p>';
-      return;
-    }
-    var html = "";
-    groupDocs(docs).forEach(function (g) {
-      html += '<h2 class="group-h">' + esc(g.label) + "</h2>";
-      g.docs.forEach(function (d) {
-        html += cardHtml(d, state.focus === d.id);
-      });
-    });
-    main.innerHTML = html;
-    main.querySelectorAll("details.card").forEach(function (el) {
+  function bindRows(root) {
+    root.querySelectorAll("details.row").forEach(function (el) {
       var id = el.getAttribute("data-id");
       var d = state.byId[id];
+      if (!d) return;
       if (el.open) fillBody(el, d);
       el.addEventListener("toggle", function () {
         if (el.open) {
@@ -337,6 +355,110 @@
         }
       });
     });
+  }
+
+  function conventionPack(days, focusId, searching, forceOpen) {
+    if (searching) {
+      var flat = "";
+      monthBlocks(days).forEach(function (g) {
+        flat += '<h3 class="sub-h">' + esc(g.label) + "</h3>";
+        g.docs.forEach(function (d) {
+          flat += rowHtml(d, focusId === d.id, {
+            title: dayLabel(d.date),
+            meta: d.author || "",
+          });
+        });
+      });
+      return flat;
+    }
+    var openPack = forceOpen || days.some(function (d) { return d.id === focusId; });
+    var html =
+      '<details class="pack" data-pack="convention"' +
+      (openPack ? " open" : "") +
+      '><summary><div class="row-top"><span class="row-title">Philadelphia Convention</span>' +
+      '<span class="row-meta">1787</span></div>' +
+      '<p class="row-lede">Madison’s notes, stacked with Yates and Hamilton when they wrote. ' +
+      days.length +
+      " sitting days.</p></summary><div class=\"pack-body\">";
+    monthBlocks(days).forEach(function (g) {
+      html += '<h3 class="sub-h">' + esc(g.label.replace(" 1787", "")) + "</h3>";
+      g.docs.forEach(function (d) {
+        html += rowHtml(d, focusId === d.id, {
+          title: dayLabel(d.date),
+          meta: d.author || "",
+        });
+      });
+    });
+    html += "</div></details>";
+    return html;
+  }
+
+  function amendmentBlock(docs, focusId) {
+    var bor = [];
+    var later = [];
+    docs.forEach(function (d) {
+      var n = parseInt(String(d.id).split("-")[1], 10);
+      if (n <= 10) bor.push(d);
+      else later.push(d);
+    });
+    var html = "";
+    if (bor.length) {
+      html += '<h3 class="sub-h">Bill of Rights, 1791</h3>';
+      bor.forEach(function (d) {
+        html += rowHtml(d, focusId === d.id, { meta: "" });
+      });
+    }
+    if (later.length) {
+      html += '<h3 class="sub-h">Later</h3>';
+      later.forEach(function (d) {
+        html += rowHtml(d, focusId === d.id);
+      });
+    }
+    return html;
+  }
+
+  function essayBlock(docs, focusId, searching) {
+    var html = "";
+    if (!searching && docs.length > 8) {
+      monthBlocks(docs).forEach(function (g) {
+        html += '<h3 class="sub-h">' + esc(g.label) + "</h3>";
+        g.docs.forEach(function (d) {
+          html += rowHtml(d, focusId === d.id);
+        });
+      });
+      return html;
+    }
+    docs.forEach(function (d) {
+      html += rowHtml(d, focusId === d.id);
+    });
+    return html;
+  }
+
+  function renderList() {
+    listTools.hidden = false;
+    kindChipBar();
+    var docs = filteredDocs();
+    if (!docs.length) {
+      main.innerHTML = '<p class="empty">Nothing matches.</p>';
+      return;
+    }
+    var searching = !!(state.query && state.query.trim());
+    var html = "";
+    KIND_ORDER.forEach(function (k) {
+      var slice = byKind(docs, k);
+      if (!slice.length) return;
+      html += '<h2 class="group-h">' + esc(KIND_LABEL[k]) + "</h2>";
+      if (k === "amendment") html += amendmentBlock(slice, state.focus);
+      else if (k === "essay") html += essayBlock(slice, state.focus, searching);
+      else if (k === "convention") html += conventionPack(slice, state.focus, searching, slice.length === docs.length);
+      else {
+        slice.forEach(function (d) {
+          html += rowHtml(d, state.focus === d.id);
+        });
+      }
+    });
+    main.innerHTML = html;
+    bindRows(main);
     if (state.focus) {
       var openEl = main.querySelector('details[data-id="' + CSS.escape(state.focus) + '"]');
       if (openEl) openEl.scrollIntoView({ block: "start" });
@@ -350,13 +472,13 @@
     state.faq.forEach(function (item) {
       var open = state.focus === item.id;
       html +=
-        '<details class="card" data-faq="' +
+        '<details class="row" data-faq="' +
         esc(item.id) +
         '"' +
         (open ? " open" : "") +
-        "><summary><p class=\"card-title\">" +
+        '><summary><div class="row-top"><span class="row-title">' +
         esc(item.q) +
-        '</p></summary><div class="card-body"><p>' +
+        '</span></div></summary><div class="row-body"><p>' +
         esc(item.a) +
         '</p><p class="source-line"><a href="#compare/' +
         esc(item.left) +
@@ -370,24 +492,23 @@
   function renderThen() {
     listTools.hidden = true;
     filtersEl.hidden = true;
-    var html =
-      '<p class="lede">A clause as written, beside a later famous case. Pairing, not a verdict.</p>';
+    var html = '<p class="lede">A clause as written, beside a later famous case. Pairing, not a verdict.</p>';
     state.thenNow.forEach(function (item) {
       var open = state.focus === item.id;
       html +=
-        '<details class="card" data-then="' +
+        '<details class="row" data-then="' +
         esc(item.id) +
         '"' +
         (open ? " open" : "") +
-        "><summary><div class=\"card-kicker\"><span>" +
-        esc(String(item.year)) +
-        "</span><span>" +
-        esc(item.cite) +
-        '</span></div><p class="card-title">' +
+        '><summary><div class="row-top"><span class="row-title">' +
         esc(item.case) +
-        '</p><p class="card-sum">' +
+        '</span><span class="row-meta">' +
+        esc(String(item.year)) +
+        "</span></div><p class=\"row-lede\">" +
         esc(item.clauseLabel) +
-        '</p></summary><div class="card-body"><div class="pair"><div class="then"><span class="lbl">Then</span>' +
+        " · " +
+        esc(item.cite) +
+        '</p></summary><div class="row-body"><div class="pair"><div class="then"><span class="lbl">Then</span>' +
         esc(item.then) +
         '</div><div class="now"><span class="lbl">Now</span>' +
         esc(item.now) +
@@ -448,10 +569,7 @@
     var q = state.query.toLowerCase().trim();
     var items = state.glossary.filter(function (g) {
       if (!q) return true;
-      return (
-        g.term.toLowerCase().indexOf(q) >= 0 ||
-        g.def.toLowerCase().indexOf(q) >= 0
-      );
+      return g.term.toLowerCase().indexOf(q) >= 0 || g.def.toLowerCase().indexOf(q) >= 0;
     });
     if (!items.length) {
       main.innerHTML = '<p class="empty">Nothing matches.</p>';
@@ -460,9 +578,9 @@
     main.innerHTML = items
       .map(function (g) {
         return (
-          '<details class="card"><summary><p class="card-title">' +
+          '<details class="row"><summary><div class="row-top"><span class="row-title">' +
           esc(g.term) +
-          '</p></summary><div class="card-body"><p>' +
+          '</span></div></summary><div class="row-body"><p>' +
           esc(g.def) +
           "</p></div></details>"
         );
@@ -483,12 +601,12 @@
         return (
           '<article class="compare-col"><h2>' +
           esc(d.title) +
-          "</h2><p class=\"source-line\">" +
+          '</h2><p class="source-line">' +
           esc(d.author || "") +
           " · " +
           esc(prettyDate(d.date)) +
           '</p><div class="doc-text">' +
-          esc(body) +
+          formatText(body) +
           "</div></article>"
         );
       })
@@ -500,11 +618,12 @@
   }
 
   function syncModes() {
-    document.querySelectorAll(".mode[data-mode]").forEach(function (btn) {
+    document.querySelectorAll(".more-link[data-mode]").forEach(function (btn) {
       var m = btn.getAttribute("data-mode");
       var on = m === state.mode || (state.mode === "compare" && m === "faq");
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    if (wrap) wrap.classList.toggle("compare-wide", state.mode === "compare");
   }
 
   function render() {
@@ -541,17 +660,22 @@
     });
   }
 
-  document.querySelectorAll(".mode[data-mode]").forEach(function (btn) {
+  document.querySelectorAll(".more-link[data-mode]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       state.mode = btn.getAttribute("data-mode");
       state.focus = null;
       state.compare = null;
+      if (state.mode !== "list" && state.mode !== "glossary") {
+        state.query = "";
+        search.value = "";
+      }
       writeHash();
       render();
       window.scrollTo(0, 0);
     });
   });
 
+  document.getElementById("brand").addEventListener("click", goHome);
   document.getElementById("btn-theme").addEventListener("click", function () {
     setTheme(state.theme === "dark" ? "light" : "dark");
   });
@@ -592,8 +716,7 @@
       state.glossary = pack[3].items || [];
       state.who = pack[4];
       buildFuse();
-      var n = pack[0].meta && pack[0].meta.n;
-      document.getElementById("ver").textContent = "v" + APP_VERSION + (n ? " · " + n + " documents" : "");
+      document.getElementById("ver").textContent = "v" + APP_VERSION;
       applyHash();
       if (!state.docs.length) showBanner("The bake has not landed any documents yet.");
     })

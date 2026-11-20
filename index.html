@@ -65,41 +65,40 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Michroma&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to documents</a>
-  <div class="wrap">
+  <div class="wrap" id="wrap">
     <header class="chrome">
       <div class="title-row">
-        <h1 class="brand">Founders Archive</h1>
+        <button type="button" class="brand" id="brand">Founders Archive</button>
         <div class="chrome-aside">
           <button type="button" class="btn" id="btn-theme" title="Switch color" aria-label="Color theme">L</button>
           <a class="btn about-link" href="about.html" title="About">A</a>
         </div>
       </div>
-      <p class="purpose">The founding documents, in order, with the argument that followed.</p>
-      <nav class="modes" role="tablist" aria-label="Modes">
-        <button type="button" class="mode" data-mode="list" aria-pressed="true">List</button>
-        <button type="button" class="mode" data-mode="faq" aria-pressed="false">FAQ</button>
-        <button type="button" class="mode" data-mode="then" aria-pressed="false">Then/Now</button>
-        <button type="button" class="mode" data-mode="who" aria-pressed="false">Who</button>
-        <button type="button" class="mode" data-mode="glossary" aria-pressed="false">Glossary</button>
-      </nav>
       <div class="search-row" id="list-tools">
         <label class="sr-only" for="search">Search</label>
-        <input id="search" type="search" placeholder="Search…" autocomplete="off" enterkeyhint="search" />
+        <input id="search" type="search" placeholder="Search the documents…" autocomplete="off" enterkeyhint="search" />
       </div>
       <div class="filters" id="filters" hidden></div>
+      <nav class="more" aria-label="Reference">
+        <button type="button" class="more-link" data-mode="list">Documents</button>
+        <button type="button" class="more-link" data-mode="faq">FAQ</button>
+        <button type="button" class="more-link" data-mode="then">Then / Now</button>
+        <button type="button" class="more-link" data-mode="who">Who</button>
+        <button type="button" class="more-link" data-mode="glossary">Glossary</button>
+      </nav>
     </header>
 
     <noscript><p class="banner">JavaScript is off, so the archive cannot load.</p></noscript>
     <p class="banner" id="banner" hidden></p>
 
     <main id="main"></main>
-    <p class="ver" id="ver">v1</p>
+    <p class="ver" id="ver">v2</p>
   </div>
   <script src="vendor/fuse.min.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
