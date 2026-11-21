@@ -156,30 +156,6 @@ button, input { font-family: inherit; color: inherit; }
 }
 #search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.3rem;
-  width: 100%;
-}
-
-.chip {
-  appearance: none;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.22rem 0.55rem;
-  cursor: pointer;
-}
-.chip[aria-pressed="true"] {
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
 .more {
   display: flex;
   flex-wrap: wrap;

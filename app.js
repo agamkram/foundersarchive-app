@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = 2;
+  var APP_VERSION = 3;
   var THEME_KEY = "fa-theme";
   var STOP = new Set(
     "a an the of to and in for on with at by from as is was be or that this it its are were been being have has had do does did not no nor but if then so than into over after before between through during without within under about against among each every other more most such own same both few many much very can will just also only once here there when where why how what which who whom whose any all shall may must upon their them they our we you his her him she he".split(" ")
@@ -25,7 +25,6 @@
     who: null,
     fuse: null,
     query: "",
-    kinds: new Set(),
     theme: document.documentElement.getAttribute("data-theme") || "dark",
     mode: "list",
     focus: null,
@@ -36,7 +35,6 @@
   var wrap = document.getElementById("wrap");
   var banner = document.getElementById("banner");
   var search = document.getElementById("search");
-  var filtersEl = document.getElementById("filters");
   var listTools = document.getElementById("list-tools");
 
   function stem(w) {
@@ -91,7 +89,7 @@
     return key;
   }
 
-  function chipKind(d) {
+  function groupKind(d) {
     if (d.kind === "federalist" || d.kind === "antifederalist") return "essay";
     return d.kind;
   }
@@ -148,7 +146,6 @@
     state.focus = null;
     state.compare = null;
     state.query = "";
-    state.kinds = new Set();
     search.value = "";
     writeHash();
     render();
@@ -165,21 +162,11 @@
 
   function filteredDocs() {
     var list = state.docs;
-    if (state.kinds.size) {
-      list = list.filter(function (d) {
-        return state.kinds.has(chipKind(d));
-      });
-    }
     var q = tokens(state.query).join(" ");
     if (q && state.fuse) {
       list = state.fuse.search(q).map(function (r) {
         return r.item;
       });
-      if (state.kinds.size) {
-        list = list.filter(function (d) {
-          return state.kinds.has(chipKind(d));
-        });
-      }
     } else if (state.query && !q) {
       var raw = state.query.toLowerCase();
       list = list.filter(function (d) {
@@ -194,7 +181,7 @@
 
   function byKind(docs, kind) {
     return docs.filter(function (d) {
-      return chipKind(d) === kind;
+      return groupKind(d) === kind;
     });
   }
 
@@ -209,21 +196,6 @@
       .map(function (m) {
         return { key: m, label: m === "undated" ? "Undated" : groupLabel(m), docs: byMonth[m] };
       });
-  }
-
-  function kindChipBar() {
-    filtersEl.hidden = false;
-    filtersEl.innerHTML = KIND_ORDER.map(function (k) {
-      return (
-        '<button type="button" class="chip" data-kind="' +
-        k +
-        '" aria-pressed="' +
-        (state.kinds.has(k) ? "true" : "false") +
-        '">' +
-        esc(KIND_LABEL[k]) +
-        "</button>"
-      );
-    }).join("");
   }
 
   function formatText(raw) {
@@ -436,7 +408,6 @@
 
   function renderList() {
     listTools.hidden = false;
-    kindChipBar();
     var docs = filteredDocs();
     if (!docs.length) {
       main.innerHTML = '<p class="empty">Nothing matches.</p>';
@@ -467,7 +438,6 @@
 
   function renderFaq() {
     listTools.hidden = true;
-    filtersEl.hidden = true;
     var html = '<p class="lede">Common questions, each paired with two readings.</p>';
     state.faq.forEach(function (item) {
       var open = state.focus === item.id;
@@ -491,7 +461,6 @@
 
   function renderThen() {
     listTools.hidden = true;
-    filtersEl.hidden = true;
     var html = '<p class="lede">A clause as written, beside a later famous case. Pairing, not a verdict.</p>';
     state.thenNow.forEach(function (item) {
       var open = state.focus === item.id;
@@ -519,7 +488,6 @@
 
   function renderWho() {
     listTools.hidden = true;
-    filtersEl.hidden = true;
     var w = state.who || {};
     var rows = (w.delegates || [])
       .map(function (d) {
@@ -565,7 +533,6 @@
 
   function renderGlossary() {
     listTools.hidden = false;
-    filtersEl.hidden = true;
     var q = state.query.toLowerCase().trim();
     var items = state.glossary.filter(function (g) {
       if (!q) return true;
@@ -590,7 +557,6 @@
 
   function renderCompare() {
     listTools.hidden = true;
-    filtersEl.hidden = true;
     var ids = state.compare || [];
     var cols = ids
       .map(function (id) {
@@ -678,15 +644,6 @@
   document.getElementById("brand").addEventListener("click", goHome);
   document.getElementById("btn-theme").addEventListener("click", function () {
     setTheme(state.theme === "dark" ? "light" : "dark");
-  });
-
-  filtersEl.addEventListener("click", function (ev) {
-    var btn = ev.target.closest("[data-kind]");
-    if (!btn) return;
-    var k = btn.getAttribute("data-kind");
-    if (state.kinds.has(k)) state.kinds.delete(k);
-    else state.kinds.add(k);
-    render();
   });
 
   var searchTimer = 0;
