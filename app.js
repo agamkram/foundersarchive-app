@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = 3;
+  var APP_VERSION = 4;
   var THEME_KEY = "fa-theme";
   var STOP = new Set(
     "a an the of to and in for on with at by from as is was be or that this it its are were been being have has had do does did not no nor but if then so than into over after before between through during without within under about against among each every other more most such own same both few many much very can will just also only once here there when where why how what which who whom whose any all shall may must upon their them they our we you his her him she he".split(" ")
@@ -68,6 +68,8 @@
       .replace(/"/g, "&quot;");
   }
 
+  var MONTHS_SHORT = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
   function prettyDate(iso) {
     if (!iso) return "";
     var p = iso.split("-");
@@ -75,18 +77,20 @@
     return m + " " + Number(p[2]) + ", " + p[0];
   }
 
-  function dayLabel(iso) {
-    if (!iso) return "";
-    var p = iso.split("-");
-    return (MONTHS[+p[1]] || p[1]) + " " + Number(p[2]);
-  }
-
-  function groupLabel(key) {
-    if (key.length === 7) {
-      var p = key.split("-");
-      return (MONTHS[+p[1]] || p[1]) + " " + p[0];
+  function dateHtml(iso, label) {
+    if (label != null) {
+      return '<span class="row-date">' + esc(label) + "</span>";
     }
-    return key;
+    if (!iso) return '<span class="row-date"></span>';
+    var p = iso.split("-");
+    var day = (MONTHS_SHORT[+p[1]] || p[1]) + " " + Number(p[2]);
+    return (
+      '<span class="row-date"><span class="d">' +
+      esc(day) +
+      '</span><span class="y">' +
+      esc(p[0]) +
+      "</span></span>"
+    );
   }
 
   function groupKind(d) {
@@ -185,19 +189,6 @@
     });
   }
 
-  function monthBlocks(docs) {
-    var byMonth = {};
-    docs.forEach(function (d) {
-      var m = (d.date || "").slice(0, 7) || "undated";
-      (byMonth[m] || (byMonth[m] = [])).push(d);
-    });
-    return Object.keys(byMonth)
-      .sort()
-      .map(function (m) {
-        return { key: m, label: m === "undated" ? "Undated" : groupLabel(m), docs: byMonth[m] };
-      });
-  }
-
   function formatText(raw) {
     var t = String(raw || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
     if (!t) return "";
@@ -236,21 +227,20 @@
     opts = opts || {};
     var mark = d.disputed ? '<span class="mark">disputed</span>' : "";
     var title = opts.title || d.title;
-    var meta = opts.meta != null ? opts.meta : prettyDate(d.date);
     var lede = d.summary || "";
     return (
       '<details class="row" data-id="' +
       esc(d.id) +
       '"' +
       (open ? " open" : "") +
-      "><summary><div class=\"row-top\"><span class=\"row-title\">" +
+      "><summary>" +
+      dateHtml(d.date, opts.date) +
+      '<div class="row-main"><span class="row-title">' +
       esc(title) +
       mark +
-      '</span><span class="row-meta">' +
-      esc(meta) +
-      "</span></div>" +
+      "</span>" +
       (lede ? '<p class="row-lede">' + esc(lede) + "</p>" : "") +
-      '</summary><div class="row-body" data-body></div></details>'
+      '</div></summary><div class="row-body" data-body></div></details>'
     );
   }
 
@@ -330,80 +320,26 @@
   }
 
   function conventionPack(days, focusId, searching, forceOpen) {
-    if (searching) {
-      var flat = "";
-      monthBlocks(days).forEach(function (g) {
-        flat += '<h3 class="sub-h">' + esc(g.label) + "</h3>";
-        g.docs.forEach(function (d) {
-          flat += rowHtml(d, focusId === d.id, {
-            title: dayLabel(d.date),
-            meta: d.author || "",
-          });
-        });
-      });
-      return flat;
-    }
+    var dayRows = days
+      .map(function (d) {
+        return rowHtml(d, focusId === d.id, { title: d.author || "Notes" });
+      })
+      .join("");
+    if (searching) return dayRows;
     var openPack = forceOpen || days.some(function (d) { return d.id === focusId; });
-    var html =
+    return (
       '<details class="pack" data-pack="convention"' +
       (openPack ? " open" : "") +
-      '><summary><div class="row-top"><span class="row-title">Philadelphia Convention</span>' +
-      '<span class="row-meta">1787</span></div>' +
+      "><summary>" +
+      dateHtml(null, "1787") +
+      '<div class="row-main">' +
+      '<span class="row-title">Philadelphia Convention</span>' +
       '<p class="row-lede">Madison’s notes, stacked with Yates and Hamilton when they wrote. ' +
       days.length +
-      " sitting days.</p></summary><div class=\"pack-body\">";
-    monthBlocks(days).forEach(function (g) {
-      html += '<h3 class="sub-h">' + esc(g.label.replace(" 1787", "")) + "</h3>";
-      g.docs.forEach(function (d) {
-        html += rowHtml(d, focusId === d.id, {
-          title: dayLabel(d.date),
-          meta: d.author || "",
-        });
-      });
-    });
-    html += "</div></details>";
-    return html;
-  }
-
-  function amendmentBlock(docs, focusId) {
-    var bor = [];
-    var later = [];
-    docs.forEach(function (d) {
-      var n = parseInt(String(d.id).split("-")[1], 10);
-      if (n <= 10) bor.push(d);
-      else later.push(d);
-    });
-    var html = "";
-    if (bor.length) {
-      html += '<h3 class="sub-h">Bill of Rights, 1791</h3>';
-      bor.forEach(function (d) {
-        html += rowHtml(d, focusId === d.id, { meta: "" });
-      });
-    }
-    if (later.length) {
-      html += '<h3 class="sub-h">Later</h3>';
-      later.forEach(function (d) {
-        html += rowHtml(d, focusId === d.id);
-      });
-    }
-    return html;
-  }
-
-  function essayBlock(docs, focusId, searching) {
-    var html = "";
-    if (!searching && docs.length > 8) {
-      monthBlocks(docs).forEach(function (g) {
-        html += '<h3 class="sub-h">' + esc(g.label) + "</h3>";
-        g.docs.forEach(function (d) {
-          html += rowHtml(d, focusId === d.id);
-        });
-      });
-      return html;
-    }
-    docs.forEach(function (d) {
-      html += rowHtml(d, focusId === d.id);
-    });
-    return html;
+      ' sitting days.</p></div></summary><div class="pack-body">' +
+      dayRows +
+      "</div></details>"
+    );
   }
 
   function renderList() {
@@ -419,10 +355,9 @@
       var slice = byKind(docs, k);
       if (!slice.length) return;
       html += '<h2 class="group-h">' + esc(KIND_LABEL[k]) + "</h2>";
-      if (k === "amendment") html += amendmentBlock(slice, state.focus);
-      else if (k === "essay") html += essayBlock(slice, state.focus, searching);
-      else if (k === "convention") html += conventionPack(slice, state.focus, searching, slice.length === docs.length);
-      else {
+      if (k === "convention") {
+        html += conventionPack(slice, state.focus, searching, slice.length === docs.length);
+      } else {
         slice.forEach(function (d) {
           html += rowHtml(d, state.focus === d.id);
         });
@@ -446,9 +381,9 @@
         esc(item.id) +
         '"' +
         (open ? " open" : "") +
-        '><summary><div class="row-top"><span class="row-title">' +
+        '><summary><span class="row-title">' +
         esc(item.q) +
-        '</span></div></summary><div class="row-body"><p>' +
+        '</span></summary><div class="row-body"><p>' +
         esc(item.a) +
         '</p><p class="source-line"><a href="#compare/' +
         esc(item.left) +
@@ -469,15 +404,15 @@
         esc(item.id) +
         '"' +
         (open ? " open" : "") +
-        '><summary><div class="row-top"><span class="row-title">' +
+        "><summary>" +
+        dateHtml(null, String(item.year)) +
+        '<div class="row-main"><span class="row-title">' +
         esc(item.case) +
-        '</span><span class="row-meta">' +
-        esc(String(item.year)) +
-        "</span></div><p class=\"row-lede\">" +
+        '</span><p class="row-lede">' +
         esc(item.clauseLabel) +
         " · " +
         esc(item.cite) +
-        '</p></summary><div class="row-body"><div class="pair"><div class="then"><span class="lbl">Then</span>' +
+        '</p></div></summary><div class="row-body"><div class="pair"><div class="then"><span class="lbl">Then</span>' +
         esc(item.then) +
         '</div><div class="now"><span class="lbl">Now</span>' +
         esc(item.now) +
@@ -545,9 +480,9 @@
     main.innerHTML = items
       .map(function (g) {
         return (
-          '<details class="row"><summary><div class="row-top"><span class="row-title">' +
+          '<details class="row"><summary><span class="row-title">' +
           esc(g.term) +
-          '</span></div></summary><div class="row-body"><p>' +
+          '</span></summary><div class="row-body"><p>' +
           esc(g.def) +
           "</p></div></details>"
         );
