@@ -205,6 +205,23 @@ button, input { font-family: inherit; color: inherit; }
 }
 .group-h:first-child { border-top: 0; padding-top: 0; margin-top: 0.6rem; }
 
+.series-h {
+  margin: 0.85rem 0 0.1rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pack-body .pack {
+  border-bottom: 1px solid var(--line);
+}
+.pack-body .pack > summary {
+  padding-left: 0.15rem;
+}
+
 .row,
 .pack {
   border-bottom: 1px solid var(--line);

@@ -1,5 +1,7 @@
 """FAQ, then-vs-now, glossary, who-wrote-what — curated, not scraped."""
 
+from catalog import ANTI_SERIES_ORDER, ANTI_SOURCES  # noqa: F401
+
 FAQ = [
     {
         "id": "large-republic",
@@ -311,135 +313,6 @@ FED_SUMMARIES = {
     84: "Hamilton: a bill of rights is unnecessary, and listing rights could even be dangerous.",
     85: "Hamilton closes: ratify now, amend later.",
 }
-
-# Core Anti-Federalist set: TAH slugs tried in order.
-ANTI_SOURCES = [
-    {
-        "id": "brutus-i",
-        "title": "Brutus I",
-        "author": "Brutus (often attributed to Robert Yates)",
-        "date": "1787-10-18",
-        "themes": ["republic", "consolidation", "necessary-proper"],
-        "summary": "A continent is too large for a free republic; necessary-and-proper and supremacy swallow the states.",
-        "urls": [
-            "https://teachingamericanhistory.org/document/brutus-i/",
-            "https://avalon.law.yale.edu/18th_century/brutus_01.asp",
-        ],
-    },
-    {
-        "id": "brutus-viii",
-        "title": "Brutus VIII",
-        "author": "Brutus (often attributed to Robert Yates)",
-        "date": "1788-01-10",
-        "themes": ["army", "war"],
-        "summary": "A standing army in peacetime is a classic threat to liberty.",
-        "urls": ["https://teachingamericanhistory.org/document/brutus-viii/"],
-    },
-    {
-        "id": "brutus-xi",
-        "title": "Brutus XI",
-        "author": "Brutus (often attributed to Robert Yates)",
-        "date": "1788-01-31",
-        "themes": ["judiciary"],
-        "summary": "Life-tenured federal judges will enlarge their own power, with no appeal to the people.",
-        "urls": ["https://teachingamericanhistory.org/document/brutus-xi/"],
-    },
-    {
-        "id": "federal-farmer-i",
-        "title": "Federal Farmer I",
-        "author": "Federal Farmer (attributed to Melancton Smith or Richard Henry Lee)",
-        "date": "1787-10-08",
-        "themes": ["consolidation", "representation", "rights"],
-        "summary": "The plan consolidates the states; representation is too thin; a bill of rights is wanting.",
-        "urls": [
-            "https://teachingamericanhistory.org/document/federal-farmer-i/",
-            "https://teachingamericanhistory.org/document/letters-from-the-federal-farmer-to-the-republican-letter-i/",
-        ],
-    },
-    {
-        "id": "cato-i",
-        "title": "Cato I",
-        "author": "Cato (often attributed to George Clinton)",
-        "date": "1787-09-27",
-        "themes": ["ratification", "consolidation"],
-        "summary": "Do not rush. The plan is a change of the first importance, and time to read it is not delay.",
-        "urls": ["https://teachingamericanhistory.org/document/cato-i/"],
-    },
-    {
-        "id": "cato-iv",
-        "title": "Cato IV",
-        "author": "Cato (often attributed to George Clinton)",
-        "date": "1787-11-08",
-        "themes": ["executive"],
-        "summary": "The president’s term, re-eligibility, and powers lean toward monarchy.",
-        "urls": ["https://teachingamericanhistory.org/document/cato-iv/"],
-    },
-    {
-        "id": "centinel-i",
-        "title": "Centinel I",
-        "author": "Centinel (Samuel Bryan)",
-        "date": "1787-10-05",
-        "themes": ["rights", "aristocracy", "representation"],
-        "summary": "The plan is an aristocracy in all but name, with no bill of rights.",
-        "urls": ["https://teachingamericanhistory.org/document/centinel-i/"],
-    },
-    {
-        "id": "agrippa-i",
-        "title": "Agrippa I",
-        "author": "Agrippa (often attributed to James Winthrop)",
-        "date": "1787-11-23",
-        "themes": ["commerce", "states"],
-        "summary": "Massachusetts can govern its own trade; a distant Congress will not.",
-        "urls": ["https://teachingamericanhistory.org/document/agrippa-i/"],
-    },
-    {
-        "id": "mason-objections",
-        "title": "Objections to This Constitution of Government",
-        "author": "George Mason",
-        "date": "1787-10-07",
-        "themes": ["rights", "executive", "judiciary"],
-        "summary": "Mason’s reasons for not signing: no bill of rights, a dangerous executive, a hungry judiciary.",
-        "urls": [
-            "https://en.wikisource.org/wiki/Objections_to_this_Constitution_of_Government",
-            "https://teachingamericanhistory.org/document/objections-at-the-constitutional-convention/",
-        ],
-    },
-    {
-        "id": "gerry-objections",
-        "title": "Letter of Elbridge Gerry to the Massachusetts Legislature",
-        "author": "Elbridge Gerry",
-        "date": "1787-11-03",
-        "themes": ["rights", "ratification"],
-        "summary": "Gerry will not sign: rights are unguarded, and the line between national and state power is not drawn.",
-        "urls": [
-            "https://www.digitalhistory.uh.edu/disp_textbook_print.cfm?smtid=3&psid=4519",
-            "https://teachingamericanhistory.org/document/elbridge-gerry/",
-        ],
-    },
-    {
-        "id": "pennsylvania-minority",
-        "title": "Address and Reasons of Dissent of the Minority of the Pennsylvania Convention",
-        "author": "Pennsylvania minority (Centinel circle)",
-        "date": "1787-12-18",
-        "themes": ["rights", "ratification", "representation"],
-        "summary": "The losing side in Pennsylvania states why the plan should have been amended before it was adopted.",
-        "urls": [
-            "https://teachingamericanhistory.org/document/the-address-and-reasons-of-dissent-of-the-minority/",
-        ],
-    },
-    {
-        "id": "luther-martin",
-        "title": "Genuine Information",
-        "author": "Luther Martin",
-        "date": "1787-12-28",
-        "themes": ["convention", "states", "consolidation"],
-        "summary": "Maryland’s attorney general reports what he saw in Philadelphia: a national plan sold as federal.",
-        "urls": [
-            "https://teachingamericanhistory.org/document/genuine-information/",
-            "https://teachingamericanhistory.org/document/luther-martins-genuine-information-i/",
-        ],
-    },
-]
 
 MADISON_DAYS = [
     "1787-05-14",

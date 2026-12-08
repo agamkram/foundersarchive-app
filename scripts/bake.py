@@ -16,8 +16,18 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from curated import (  # noqa: E402
+from catalog import (  # noqa: E402
+    AFTER_DOCS,
+    ANTI_SERIES_ORDER,
     ANTI_SOURCES,
+    CONVENTION_PLANS,
+    EXTRA_CHARTERS,
+    GROUP_LABELS,
+    GROUP_ORDER,
+    RATIFICATION_DEBATES,
+    RATIFICATION_INSTRUMENTS,
+)
+from curated import (  # noqa: E402
     AUTHORSHIP_NOTE,
     CLAUSE_HOOKS,
     DELEGATES,
@@ -470,7 +480,13 @@ def split_hamilton(html: str) -> dict[str, str]:
     return parts
 
 
-def parse_anti(html: str) -> str:
+def parse_anti(raw: str, url: str = "") -> str:
+    if url.endswith(".txt") or (raw and "<" not in raw[:200] and "html" not in raw[:200].lower()):
+        text = raw.replace("\r\n", "\n").replace("\r", "\n")
+        # Drop constitution.org title banners that sit above the letter.
+        text = re.sub(r"^\s*_+\s*", "", text)
+        return clean_text(text)
+    html = raw
     if 'id="mw-content-text"' in html:
         i = html.find('id="mw-content-text"')
         gt = html.find(">", i)
@@ -502,8 +518,110 @@ def parse_anti(html: str) -> str:
     return clean_text(text)
 
 
+def assign_group(doc: dict) -> dict:
+    if doc.get("group"):
+        return doc
+    kind = doc.get("kind")
+    if kind == "charter":
+        doc["group"] = "constitution" if doc.get("id") == "constitution" else "before"
+    elif kind == "amendment":
+        doc["group"] = "amendments"
+    elif kind == "federalist":
+        doc["group"] = "federalist"
+    elif kind == "antifederalist":
+        doc["group"] = "antifederalist"
+    elif kind in ("convention", "plan"):
+        doc["group"] = "convention"
+    elif kind == "ratification":
+        doc["group"] = "ratification"
+    elif kind == "address":
+        doc["group"] = "after"
+    else:
+        doc["group"] = kind or "before"
+    return doc
+
+
+def bake_from_spec(spec: dict, *, kind: str, source_label: str) -> dict | None:
+    html = None
+    url_used = (spec.get("urls") or [spec.get("sourceUrl")])[0]
+    for url in spec.get("urls") or [spec.get("sourceUrl")]:
+        if not url:
+            continue
+        html = try_fetch(url)
+        if html and len(html) > 500:
+            url_used = url
+            break
+    if spec.get("kind") in ("charter", "address", "plan") or kind in ("charter", "address", "plan"):
+        text = ""
+        if html:
+            if "avalon.law.yale.edu" in (url_used or ""):
+                chunk = slice_between(html, "<body", ["Source:", "© 2008", "Lillian Goldman"]) or html
+                text = clean_text(html_text(chunk))
+            else:
+                text = parse_anti(html, url_used or "")
+        if len(text) < 200 and spec.get("summary"):
+            text = spec["summary"] + "\n\nFull text was not on the source page at bake time."
+        if len(text) < 200:
+            print(f"  {spec['id']} no text", flush=True)
+            return None
+        doc = {
+            "id": spec["id"],
+            "kind": spec.get("kind") or kind,
+            "group": spec.get("group"),
+            "title": spec["title"],
+            "author": spec["author"],
+            "date": spec["date"],
+            "source": spec.get("source") or source_label,
+            "sourceUrl": url_used,
+            "themes": spec.get("themes") or [],
+            "summary": spec.get("summary") or first_sentence(text),
+            "text": text,
+        }
+        if spec.get("series"):
+            doc["series"] = spec["series"]
+        return doc
+
+    text = parse_anti(html, url_used or "") if html else ""
+    if len(text) < 200:
+        print(f"  {spec['id']} no text", flush=True)
+        text = (spec.get("summary") or spec["title"]) + "\n\nFull text was not on the source page at bake time."
+    summary = spec.get("summary") or first_sentence(text)
+    doc = {
+        "id": spec["id"],
+        "kind": kind,
+        "group": spec.get("group"),
+        "title": spec["title"],
+        "author": spec["author"],
+        "date": spec["date"],
+        "source": source_label,
+        "sourceUrl": url_used,
+        "themes": spec.get("themes") or [],
+        "summary": summary,
+        "text": text,
+    }
+    if spec.get("series"):
+        doc["series"] = spec["series"]
+    return doc
+
+
 def amendment_docs(html: str, kind_label: str, source_url: str) -> list[dict]:
-    text = nara_body(html, "AMENDMENT") if re.search(r"AMENDMENT\s+I\b", html, re.I) else html_text(html)
+    text = html_text(html)
+    # Prefer the enrolled amendment block; NARA pages bury "AMENDMENT" in chrome too.
+    start = re.search(
+        r"(?im)^(?:AMENDMENT|Amendment)\s+(I|1|XI|11)\b\.?\s*$",
+        text,
+    )
+    if start:
+        text = text[start.start() :]
+    else:
+        # Fallback for denser markup that lost line breaks.
+        m = re.search(r"(?i)(?:AMENDMENT|Amendment)\s+(I|XI)\b", text)
+        if m:
+            text = text[m.start() :]
+    for needle in NARA_CUTS:
+        k = text.find(needle)
+        if k > 80:
+            text = text[:k]
     numeral = "XXVII|XXVI|XXV|XXIV|XXIII|XXII|XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I"
     pat = re.compile(rf"(?im)^(?:AMENDMENT|Amendment)\s+({numeral}|\d+)\.?\s*$")
     matches = list(pat.finditer(text))
@@ -589,6 +707,7 @@ def attach_search(doc: dict) -> dict:
         doc.get("title", ""),
         doc.get("subtitle", ""),
         doc.get("author", ""),
+        doc.get("series", ""),
         doc.get("summary", ""),
         " ".join(doc.get("themes") or []),
         (doc.get("text") or "")[:6000],
@@ -614,6 +733,7 @@ def bake_charters() -> list[dict]:
                 "date": "1776-07-04",
                 "source": "National Archives",
                 "sourceUrl": "https://www.archives.gov/founding-docs/declaration-transcript",
+                "group": "before",
                 "themes": ["independence", "rights", "equality"],
                 "summary": "The colonies declare themselves free of Britain, and name the grounds.",
                 "text": text,
@@ -626,6 +746,7 @@ def bake_charters() -> list[dict]:
             {
                 "id": "articles",
                 "kind": "charter",
+                "group": "before",
                 "title": "Articles of Confederation",
                 "author": "Continental Congress",
                 "date": "1781-03-01",
@@ -649,6 +770,7 @@ def bake_charters() -> list[dict]:
             {
                 "id": "constitution",
                 "kind": "charter",
+                "group": "constitution",
                 "title": "Constitution of the United States",
                 "author": "Federal Convention",
                 "date": "1787-09-17",
@@ -706,35 +828,100 @@ def bake_federalist() -> list[dict]:
     return docs
 
 
-def bake_anti() -> list[dict]:
-    print("anti-federalist core", flush=True)
+def bake_extra_charters() -> list[dict]:
+    print("extra charters", flush=True)
     docs = []
-    for spec in ANTI_SOURCES:
-        html = None
-        url_used = spec["urls"][0]
-        for url in spec["urls"]:
-            html = try_fetch(url)
-            if html and len(html) > 2000:
-                url_used = url
-                break
-        text = parse_anti(html) if html else ""
-        if len(text) < 200:
-            print(f"  {spec['id']} no text", flush=True)
-            text = spec["summary"] + "\n\nFull text was not on the source page at bake time."
+    for spec in EXTRA_CHARTERS:
+        doc = bake_from_spec(spec, kind="charter", source_label=spec.get("source") or "Public domain")
+        if doc:
+            docs.append(doc)
+    return docs
+
+
+def bake_plans() -> list[dict]:
+    print("convention plans", flush=True)
+    docs = []
+    for spec in CONVENTION_PLANS:
+        doc = bake_from_spec(spec, kind="plan", source_label="Yale Avalon Project")
+        if doc:
+            docs.append(doc)
+    return docs
+
+
+def bake_anti() -> list[dict]:
+    print(f"anti-federalist ({len(ANTI_SOURCES)} letters)", flush=True)
+    docs = []
+
+    def one(spec: dict):
+        return bake_from_spec(
+            spec,
+            kind="antifederalist",
+            source_label="constitution.org / Teaching American History",
+        )
+
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        futs = {pool.submit(one, spec): spec["id"] for spec in ANTI_SOURCES}
+        for fut in as_completed(futs):
+            sid = futs[fut]
+            try:
+                doc = fut.result()
+            except Exception as exc:
+                print(f"  {sid} fail {exc}", flush=True)
+                continue
+            if doc:
+                docs.append(doc)
+    docs.sort(key=lambda d: (d.get("date") or "", d.get("id") or ""))
+    print(f"  got {len(docs)}", flush=True)
+    return docs
+
+
+def bake_ratification() -> list[dict]:
+    print("ratification", flush=True)
+    docs = []
+    for slug, state, iso, page, summary in RATIFICATION_INSTRUMENTS:
+        url = f"https://avalon.law.yale.edu/18th_century/{page}"
+        html = try_fetch(url)
+        text = ""
+        if html:
+            chunk = slice_between(html, "<body", ["Source:", "© 2008", "Lillian Goldman"]) or html
+            text = clean_text(html_text(chunk))
+        if len(text) < 80:
+            print(f"  ratify-{slug} no text", flush=True)
+            text = summary
         docs.append(
             {
-                "id": spec["id"],
-                "kind": "antifederalist",
-                "title": spec["title"],
-                "author": spec["author"],
-                "date": spec["date"],
-                "source": "Teaching American History / Avalon",
-                "sourceUrl": url_used,
-                "themes": spec["themes"],
-                "summary": spec["summary"],
+                "id": f"ratify-{slug}",
+                "kind": "ratification",
+                "group": "ratification",
+                "series": "State ratifications",
+                "title": f"Ratification by {state}",
+                "author": state,
+                "date": iso,
+                "source": "Yale Avalon Project",
+                "sourceUrl": url,
+                "themes": ["ratification"],
+                "summary": summary,
                 "text": text,
             }
         )
+    for spec in RATIFICATION_DEBATES:
+        doc = bake_from_spec(
+            {**spec, "group": "ratification", "kind": "ratification"},
+            kind="ratification",
+            source_label="Teaching American History / Avalon",
+        )
+        if doc:
+            docs.append(doc)
+    return docs
+
+
+def bake_after() -> list[dict]:
+    print("after ratification", flush=True)
+    docs = []
+    for spec in AFTER_DOCS:
+        doc = bake_from_spec(spec, kind="address", source_label=spec.get("source") or "Yale Avalon Project")
+        if doc:
+            docs.append(doc)
     return docs
 
 
@@ -785,6 +972,7 @@ def bake_convention() -> list[dict]:
                 "date": iso,
                 "source": "Yale Avalon Project",
                 "sourceUrl": madison_url(iso),
+                "group": "convention",
                 "themes": ["convention"],
                 "summary": first_sentence(lead, 180),
                 "sources": sources,
@@ -804,9 +992,13 @@ def write_json(name: str, payload) -> None:
 def clean_only() -> int:
     path = DATA / "documents.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
-    docs = [clean_doc(d) for d in payload["documents"]]
+    docs = [assign_group(clean_doc(d)) for d in payload["documents"]]
     payload["documents"] = docs
+    payload.setdefault("meta", {})
     payload["meta"]["n"] = len(docs)
+    payload["meta"]["groups"] = GROUP_ORDER
+    payload["meta"]["groupLabels"] = GROUP_LABELS
+    payload["meta"]["antiSeries"] = ANTI_SERIES_ORDER
     write_json("documents.json", payload)
     print(f"cleaned {len(docs)} documents", flush=True)
     return 0
@@ -818,11 +1010,25 @@ def main() -> int:
     t0 = time.time()
     docs: list[dict] = []
     docs.extend(bake_charters())
+    docs.extend(bake_extra_charters())
+    docs.extend(bake_plans())
     docs.extend(bake_federalist())
     docs.extend(bake_anti())
     docs.extend(bake_convention())
-    docs = [clean_doc(d) for d in docs]
-    docs.sort(key=lambda d: (d.get("date") or "", d.get("id") or ""))
+    docs.extend(bake_ratification())
+    docs.extend(bake_after())
+    docs = [assign_group(clean_doc(d)) for d in docs]
+
+    def sort_key(d: dict):
+        g = d.get("group") or ""
+        gi = GROUP_ORDER.index(g) if g in GROUP_ORDER else 99
+        if g == "federalist":
+            return (gi, int(d["id"].split("-")[1]))
+        if g == "amendments":
+            return (gi, int(d["id"].split("-")[1]))
+        return (gi, d.get("date") or "", d.get("series") or "", d.get("id") or "")
+
+    docs.sort(key=sort_key)
     write_json(
         "documents.json",
         {
@@ -830,6 +1036,9 @@ def main() -> int:
                 "baked": date.today().isoformat(),
                 "n": len(docs),
                 "kinds": sorted({d["kind"] for d in docs}),
+                "groups": GROUP_ORDER,
+                "groupLabels": GROUP_LABELS,
+                "antiSeries": ANTI_SERIES_ORDER,
             },
             "documents": docs,
         },

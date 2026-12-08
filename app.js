@@ -2,23 +2,46 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = 4;
+  var APP_VERSION = 5;
   var THEME_KEY = "fa-theme";
   var STOP = new Set(
     "a an the of to and in for on with at by from as is was be or that this it its are were been being have has had do does did not no nor but if then so than into over after before between through during without within under about against among each every other more most such own same both few many much very can will just also only once here there when where why how what which who whom whose any all shall may must upon their them they our we you his her him she he".split(" ")
   );
   var MONTHS = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var KIND_LABEL = {
-    charter: "Charters",
-    amendment: "Amendments",
-    essay: "Essays",
-    convention: "Convention",
+  var GROUP_LABEL = {
+    before: "Before the Constitution",
+    constitution: "The Constitution",
+    convention: "Philadelphia Convention",
+    federalist: "The Federalist",
+    antifederalist: "The Anti-Federalist",
+    ratification: "Ratification",
+    amendments: "Amendments",
+    after: "After ratification",
   };
-  var KIND_ORDER = ["charter", "amendment", "essay", "convention"];
+  var GROUP_ORDER = [
+    "before",
+    "constitution",
+    "convention",
+    "federalist",
+    "antifederalist",
+    "ratification",
+    "amendments",
+    "after",
+  ];
+  var ANTI_SERIES_ORDER = [
+    "Brutus",
+    "Federal Farmer",
+    "Cato",
+    "Centinel",
+    "Agrippa",
+    "John DeWitt",
+    "Signers who refused",
+  ];
 
   var state = {
     docs: [],
     byId: {},
+    meta: null,
     faq: [],
     thenNow: [],
     glossary: [],
@@ -93,9 +116,16 @@
     );
   }
 
-  function groupKind(d) {
-    if (d.kind === "federalist" || d.kind === "antifederalist") return "essay";
-    return d.kind;
+  function docGroup(d) {
+    if (d.group && GROUP_LABEL[d.group]) return d.group;
+    if (d.kind === "federalist") return "federalist";
+    if (d.kind === "antifederalist") return "antifederalist";
+    if (d.kind === "amendment") return "amendments";
+    if (d.kind === "convention" || d.kind === "plan") return "convention";
+    if (d.kind === "ratification") return "ratification";
+    if (d.kind === "address") return "after";
+    if (d.kind === "charter") return d.id === "constitution" ? "constitution" : "before";
+    return "before";
   }
 
   function showBanner(msg) {
@@ -183,9 +213,9 @@
     return list;
   }
 
-  function byKind(docs, kind) {
+  function byGroup(docs, group) {
     return docs.filter(function (d) {
-      return groupKind(d) === kind;
+      return docGroup(d) === group;
     });
   }
 
@@ -319,27 +349,77 @@
     });
   }
 
-  function conventionPack(days, focusId, searching, forceOpen) {
-    var dayRows = days
-      .map(function (d) {
-        return rowHtml(d, focusId === d.id, { title: d.author || "Notes" });
-      })
-      .join("");
-    if (searching) return dayRows;
-    var openPack = forceOpen || days.some(function (d) { return d.id === focusId; });
+  function packHtml(packId, title, lede, yearLabel, rowsHtml, openPack) {
     return (
-      '<details class="pack" data-pack="convention"' +
+      '<details class="pack" data-pack="' +
+      esc(packId) +
+      '"' +
       (openPack ? " open" : "") +
       "><summary>" +
-      dateHtml(null, "1787") +
+      dateHtml(null, yearLabel) +
       '<div class="row-main">' +
-      '<span class="row-title">Philadelphia Convention</span>' +
-      '<p class="row-lede">Madison’s notes, stacked with Yates and Hamilton when they wrote. ' +
-      days.length +
-      ' sitting days.</p></div></summary><div class="pack-body">' +
-      dayRows +
+      '<span class="row-title">' +
+      esc(title) +
+      "</span>" +
+      (lede ? '<p class="row-lede">' + esc(lede) + "</p>" : "") +
+      '</div></summary><div class="pack-body">' +
+      rowsHtml +
       "</div></details>"
     );
+  }
+
+  function rowsFor(docs, focusId, titleFn) {
+    return docs
+      .map(function (d) {
+        return rowHtml(d, focusId === d.id, titleFn ? { title: titleFn(d) } : undefined);
+      })
+      .join("");
+  }
+
+  function hasFocus(docs, focusId) {
+    return docs.some(function (d) {
+      return d.id === focusId;
+    });
+  }
+
+  function renderSeriesPacks(slice, seriesOrder, focusId, searching, forceOpen) {
+    var bySeries = {};
+    slice.forEach(function (d) {
+      var key = d.series || "Other";
+      if (!bySeries[key]) bySeries[key] = [];
+      bySeries[key].push(d);
+    });
+    var keys = seriesOrder.filter(function (k) {
+      return bySeries[k] && bySeries[k].length;
+    });
+    Object.keys(bySeries).forEach(function (k) {
+      if (keys.indexOf(k) < 0) keys.push(k);
+    });
+    if (searching) {
+      return keys
+        .map(function (k) {
+          return (
+            '<h3 class="series-h">' +
+            esc(k) +
+            "</h3>" +
+            rowsFor(bySeries[k], focusId)
+          );
+        })
+        .join("");
+    }
+    return keys
+      .map(function (k) {
+        var items = bySeries[k];
+        return packHtml(
+          "series-" + k,
+          k,
+          items.length + (items.length === 1 ? " document" : " documents"),
+          items[0] && items[0].date ? items[0].date.slice(0, 4) : "",
+          rowsFor(items, focusId),
+          forceOpen || hasFocus(items, focusId)
+        );
+      })
+      .join("");
   }
 
   function renderList() {
@@ -350,18 +430,83 @@
       return;
     }
     var searching = !!(state.query && state.query.trim());
+    var forceAll = searching && docs.length < 40;
     var html = "";
-    KIND_ORDER.forEach(function (k) {
-      var slice = byKind(docs, k);
+    var order = (state.meta && state.meta.groups) || GROUP_ORDER;
+    var labels = (state.meta && state.meta.groupLabels) || GROUP_LABEL;
+    var antiOrder = (state.meta && state.meta.antiSeries) || ANTI_SERIES_ORDER;
+
+    order.forEach(function (g) {
+      var slice = byGroup(docs, g);
       if (!slice.length) return;
-      html += '<h2 class="group-h">' + esc(KIND_LABEL[k]) + "</h2>";
-      if (k === "convention") {
-        html += conventionPack(slice, state.focus, searching, slice.length === docs.length);
-      } else {
-        slice.forEach(function (d) {
-          html += rowHtml(d, state.focus === d.id);
+      html += '<h2 class="group-h">' + esc(labels[g] || GROUP_LABEL[g] || g) + "</h2>";
+
+      if (g === "convention") {
+        var plans = slice.filter(function (d) {
+          return d.kind === "plan";
         });
+        var days = slice.filter(function (d) {
+          return d.kind !== "plan";
+        });
+        if (plans.length) html += rowsFor(plans, state.focus);
+        if (days.length) {
+          if (searching) {
+            html += rowsFor(days, state.focus, function (d) {
+              return d.title;
+            });
+          } else {
+            html += packHtml(
+              "convention-days",
+              "Sitting days",
+              "Madison’s notes, stacked with Yates and Hamilton when they wrote. " +
+                days.length +
+                " days.",
+              "1787",
+              rowsFor(days, state.focus, function (d) {
+                return d.author || "Notes";
+              }),
+              forceAll || hasFocus(days, state.focus)
+            );
+          }
+        }
+        return;
       }
+
+      if (g === "federalist") {
+        if (searching) {
+          html += rowsFor(slice, state.focus);
+        } else {
+          html += packHtml(
+            "federalist",
+            "The Federalist Papers",
+            "Hamilton, Madison, and Jay as Publius — all " + slice.length + " essays.",
+            "1787–88",
+            rowsFor(slice, state.focus),
+            forceAll || hasFocus(slice, state.focus)
+          );
+        }
+        return;
+      }
+
+      if (g === "antifederalist") {
+        html += renderSeriesPacks(slice, antiOrder, state.focus, searching, forceAll);
+        return;
+      }
+
+      if (g === "ratification") {
+        html += renderSeriesPacks(
+          slice,
+          ["Debate", "State ratifications"],
+          state.focus,
+          searching,
+          forceAll
+        );
+        return;
+      }
+
+      slice.forEach(function (d) {
+        html += rowHtml(d, state.focus === d.id);
+      });
     });
     main.innerHTML = html;
     bindRows(main);
@@ -543,6 +688,7 @@
       keys: [
         { name: "title", weight: 2 },
         { name: "author", weight: 1.4 },
+        { name: "series", weight: 1.3 },
         { name: "summary", weight: 1.2 },
         { name: "search", weight: 1 },
         { name: "subtitle", weight: 1 },
@@ -599,6 +745,7 @@
     json("data/who.json"),
   ])
     .then(function (pack) {
+      state.meta = pack[0].meta || null;
       state.docs = pack[0].documents || [];
       state.docs.forEach(function (d) {
         state.byId[d.id] = d;
