@@ -28,15 +28,13 @@ from catalog import (  # noqa: E402
     RATIFICATION_INSTRUMENTS,
 )
 from curated import (  # noqa: E402
-    AUTHORSHIP_NOTE,
     CLAUSE_HOOKS,
-    DELEGATES,
     FAQ,
     FED_SUMMARIES,
     GLOSSARY,
     MADISON_DAYS,
-    RATIFICATIONS,
     THEN_NOW,
+    build_who,
 )
 
 UA = "FoundersArchive/1.0 (markmaga.com; civic reader; public-domain bake)"
@@ -1049,23 +1047,7 @@ def main() -> int:
         "glossary.json",
         {"items": [{"id": re.sub(r"[^a-z]+", "-", t.lower()), "term": t, "def": d} for t, d in GLOSSARY]},
     )
-    write_json(
-        "who.json",
-        {
-            "authorshipNote": AUTHORSHIP_NOTE,
-            "disputed": [18, 19, 20, *range(49, 59), 62, 63],
-            "jay": [2, 3, 4, 5, 64],
-            "madison": [10, 14, *range(18, 21), *range(37, 59), 62, 63],
-            "hamilton": "the rest",
-            "delegates": [
-                {"name": n, "state": s, "signed": signed} for n, s, signed in DELEGATES
-            ],
-            "ratifications": [
-                {"state": s, "date": d, "note": note, "vote": vote}
-                for s, d, note, vote in RATIFICATIONS
-            ],
-        },
-    )
+    write_json("who.json", build_who())
     print(f"done {len(docs)} documents in {time.time() - t0:.1f}s", flush=True)
     return 0
 

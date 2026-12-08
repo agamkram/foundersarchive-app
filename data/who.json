@@ -1,5 +1,148 @@
 {
   "authorshipNote": "Traditional assignments follow Madison’s 1818 Gideon list: Jay wrote 2–5 and 64; Madison wrote 10, 14, 18–20, 37–58, and 62–63; Hamilton wrote the rest. Papers 18–20, 49–58, and 62–63 are marked disputed because Hamilton’s 1802 Hopkins list claimed them.",
+  "conventionNote": "Twelve states sent 55 men. Rhode Island sent no one. Thirty-nine signed on September 17. Three refused. Others had already left.",
+  "stateOrder": [
+    "Connecticut",
+    "Delaware",
+    "Georgia",
+    "Maryland",
+    "Massachusetts",
+    "New Hampshire",
+    "New Jersey",
+    "New York",
+    "North Carolina",
+    "Pennsylvania",
+    "South Carolina",
+    "Virginia"
+  ],
+  "federalistAuthors": [
+    {
+      "id": "hamilton",
+      "name": "Alexander Hamilton",
+      "pen": "Publius",
+      "papers": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        59,
+        60,
+        61,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "note": "Wrote the largest share. Opens and closes the series."
+    },
+    {
+      "id": "madison",
+      "name": "James Madison",
+      "pen": "Publius",
+      "papers": [
+        10,
+        14,
+        18,
+        19,
+        20,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        62,
+        63
+      ],
+      "note": "Large-republic theory, structure of the government, and many middle papers.",
+      "disputed": [
+        18,
+        19,
+        20,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        62,
+        63
+      ]
+    },
+    {
+      "id": "jay",
+      "name": "John Jay",
+      "pen": "Publius",
+      "papers": [
+        2,
+        3,
+        4,
+        5,
+        64
+      ],
+      "note": "Fewer papers; several early numbers on foreign danger and Union."
+    }
+  ],
   "disputed": [
     18,
     19,
@@ -55,282 +198,585 @@
     62,
     63
   ],
-  "hamilton": "the rest",
+  "hamilton": [
+    1,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    59,
+    60,
+    61,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
+  ],
+  "antiPens": [
+    {
+      "id": "brutus",
+      "pen": "Brutus",
+      "attributed": "Often attributed to Robert Yates",
+      "series": "Brutus",
+      "firstId": "brutus-i",
+      "note": "The strongest Anti-Federalist case against a large republic, necessary-and-proper, and life-tenured judges."
+    },
+    {
+      "id": "federal-farmer",
+      "pen": "Federal Farmer",
+      "attributed": "Attributed to Melancton Smith or Richard Henry Lee",
+      "series": "Federal Farmer",
+      "firstId": "federal-farmer-i",
+      "note": "On consolidation, thin representation, and the missing bill of rights."
+    },
+    {
+      "id": "centinel",
+      "pen": "Centinel",
+      "attributed": "Samuel Bryan",
+      "series": "Centinel",
+      "firstId": "centinel-i",
+      "note": "Pennsylvania essays: the plan as aristocracy without rights."
+    },
+    {
+      "id": "cato",
+      "pen": "Cato",
+      "attributed": "Often attributed to George Clinton",
+      "series": "Cato",
+      "firstId": "cato-i",
+      "note": "New York essays against haste and a dangerous executive."
+    },
+    {
+      "id": "agrippa",
+      "pen": "Agrippa",
+      "attributed": "Often attributed to James Winthrop",
+      "series": "Agrippa",
+      "firstId": "agrippa-i",
+      "note": "Massachusetts essays for state commerce and against distant power."
+    },
+    {
+      "id": "john-dewitt",
+      "pen": "John DeWitt",
+      "attributed": "Unknown Massachusetts writer",
+      "series": "John DeWitt",
+      "firstId": "john-dewitt-i",
+      "note": "Massachusetts series on haste, consolidation, and missing rights."
+    },
+    {
+      "id": "mason",
+      "pen": "George Mason",
+      "attributed": "Signed his own name",
+      "series": "Signers who refused",
+      "firstId": "mason-objections",
+      "note": "Convention delegate who refused to sign without a bill of rights."
+    },
+    {
+      "id": "gerry",
+      "pen": "Elbridge Gerry",
+      "attributed": "Signed his own name",
+      "series": "Signers who refused",
+      "firstId": "gerry-objections",
+      "note": "Massachusetts delegate; refused to sign and explained why to his state."
+    },
+    {
+      "id": "luther-martin",
+      "pen": "Luther Martin",
+      "attributed": "Signed his own name",
+      "series": "Signers who refused",
+      "firstId": "luther-martin",
+      "note": "Maryland attorney general; left Philadelphia and published Genuine Information."
+    }
+  ],
+  "charterVoices": [
+    {
+      "id": "jefferson",
+      "name": "Thomas Jefferson",
+      "role": "Principal draft of the Declaration",
+      "docId": "declaration",
+      "note": "Committee of Five; Jefferson’s draft is the famous text."
+    },
+    {
+      "id": "mason-rights",
+      "name": "George Mason",
+      "role": "Virginia Declaration of Rights",
+      "docId": "virginia-declaration",
+      "note": "1776 state bill of rights that shaped later American rights language."
+    },
+    {
+      "id": "adams-mass",
+      "name": "John Adams",
+      "role": "Draft of the Massachusetts Constitution",
+      "docId": "massachusetts-constitution",
+      "note": "1780 constitution still in force; its Declaration of Rights is a model."
+    },
+    {
+      "id": "washington-farewell",
+      "name": "George Washington",
+      "role": "Farewell Address",
+      "docId": "washington-farewell",
+      "note": "Left office warning against party spirit and permanent foreign alliances."
+    }
+  ],
+  "conventionRoles": [
+    {
+      "name": "George Washington",
+      "role": "President of the Convention",
+      "docId": "constitution"
+    },
+    {
+      "name": "William Jackson",
+      "role": "Secretary (not a voting delegate)"
+    },
+    {
+      "name": "Edmund Randolph",
+      "role": "Opened with the Virginia Plan",
+      "docId": "virginia-plan"
+    },
+    {
+      "name": "William Paterson",
+      "role": "New Jersey Plan",
+      "docId": "new-jersey-plan"
+    },
+    {
+      "name": "Alexander Hamilton",
+      "role": "Hamilton Plan",
+      "docId": "hamilton-plan"
+    },
+    {
+      "name": "Gouverneur Morris",
+      "role": "Committee of Style — final wording"
+    },
+    {
+      "name": "James Madison Jr.",
+      "role": "Fullest notes of the debates",
+      "docId": "convention-1787-05-29"
+    }
+  ],
   "delegates": [
     {
       "name": "Abraham Baldwin",
       "state": "Georgia",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Richard Bassett",
       "state": "Delaware",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Gunning Bedford Jr.",
       "state": "Delaware",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "John Blair",
       "state": "Virginia",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "William Blount",
       "state": "North Carolina",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "David Brearley",
       "state": "New Jersey",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Jacob Broom",
       "state": "Delaware",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Pierce Butler",
       "state": "South Carolina",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Daniel Carroll",
       "state": "Maryland",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "George Clymer",
       "state": "Pennsylvania",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "William Richardson Davie",
       "state": "North Carolina",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Left before the end."
     },
     {
       "name": "Jonathan Dayton",
       "state": "New Jersey",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "John Dickinson",
       "state": "Delaware",
-      "signed": true
+      "signed": true,
+      "status": "signed",
+      "note": "Ill on signing day; George Read signed for him."
     },
     {
       "name": "Oliver Ellsworth",
       "state": "Connecticut",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Left in late August; later a leading Federalist."
     },
     {
       "name": "William Few",
       "state": "Georgia",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Thomas Fitzsimons",
       "state": "Pennsylvania",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Benjamin Franklin",
       "state": "Pennsylvania",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Nicholas Gilman",
       "state": "New Hampshire",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Nathaniel Gorham",
       "state": "Massachusetts",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Alexander Hamilton",
       "state": "New York",
-      "signed": true
+      "signed": true,
+      "status": "signed",
+      "role": "Presented his own plan; later Publius",
+      "docId": "hamilton-plan"
     },
     {
       "name": "William Houston",
       "state": "New Jersey",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Attended briefly; did not return to sign."
     },
     {
       "name": "William Houstoun",
       "state": "Georgia",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Left before the signing."
     },
     {
       "name": "Jared Ingersoll",
       "state": "Pennsylvania",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Daniel of St. Thomas Jenifer",
       "state": "Maryland",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "William Samuel Johnson",
       "state": "Connecticut",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Rufus King",
       "state": "Massachusetts",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "John Langdon",
       "state": "New Hampshire",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "John Lansing Jr.",
       "state": "New York",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Left in July with Yates; opposed the national plan."
     },
     {
       "name": "William Livingston",
       "state": "New Jersey",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "James McClurg",
       "state": "Virginia",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Left before the signing."
     },
     {
       "name": "James McHenry",
       "state": "Maryland",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "James Madison Jr.",
       "state": "Virginia",
-      "signed": true
+      "signed": true,
+      "status": "signed",
+      "role": "Floor notes; Virginia Plan circle",
+      "docId": "convention-1787-05-29"
     },
     {
       "name": "Alexander Martin",
       "state": "North Carolina",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Left before the end."
     },
     {
       "name": "Luther Martin",
       "state": "Maryland",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Left before the signing; published Genuine Information.",
+      "docId": "luther-martin"
     },
     {
       "name": "George Mason",
       "state": "Virginia",
-      "signed": false
+      "signed": false,
+      "status": "refused",
+      "note": "Refused to sign; demanded a bill of rights.",
+      "docId": "mason-objections"
     },
     {
       "name": "John Francis Mercer",
       "state": "Maryland",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Arrived late, left early; opposed the plan."
     },
     {
       "name": "Thomas Mifflin",
       "state": "Pennsylvania",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Gouverneur Morris",
       "state": "Pennsylvania",
-      "signed": true
+      "signed": true,
+      "status": "signed",
+      "role": "Committee of Style — final prose of the Constitution"
     },
     {
       "name": "Robert Morris",
       "state": "Pennsylvania",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "William Paterson",
       "state": "New Jersey",
-      "signed": true
+      "signed": true,
+      "status": "signed",
+      "role": "Presented the New Jersey Plan",
+      "docId": "new-jersey-plan"
     },
     {
       "name": "William Pierce",
       "state": "Georgia",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Left before the signing; left character sketches of delegates."
     },
     {
       "name": "Charles Pinckney",
       "state": "South Carolina",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Charles Cotesworth Pinckney",
       "state": "South Carolina",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Edmund Randolph",
       "state": "Virginia",
-      "signed": false
+      "signed": false,
+      "status": "refused",
+      "role": "Presented the Virginia Plan",
+      "note": "Present at the end; refused to sign.",
+      "docId": "virginia-plan"
     },
     {
       "name": "George Read",
       "state": "Delaware",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "John Rutledge",
       "state": "South Carolina",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Roger Sherman",
       "state": "Connecticut",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Richard Dobbs Spaight",
       "state": "North Carolina",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "Caleb Strong",
       "state": "Massachusetts",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Left in late August for home."
     },
     {
       "name": "George Washington",
       "state": "Virginia",
-      "signed": true
+      "signed": true,
+      "status": "signed",
+      "role": "President of the Convention"
     },
     {
       "name": "Hugh Williamson",
       "state": "North Carolina",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "James Wilson",
       "state": "Pennsylvania",
-      "signed": true
+      "signed": true,
+      "status": "signed"
     },
     {
       "name": "George Wythe",
       "state": "Virginia",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Left early for a family illness."
     },
     {
       "name": "Robert Yates",
       "state": "New York",
-      "signed": false
+      "signed": false,
+      "status": "left",
+      "note": "Left in July with Lansing; later linked to Brutus.",
+      "docId": "brutus-i"
     },
     {
       "name": "Elbridge Gerry",
       "state": "Massachusetts",
-      "signed": false
+      "signed": false,
+      "status": "refused",
+      "note": "Refused to sign; wrote Massachusetts with his objections.",
+      "docId": "gerry-objections"
+    }
+  ],
+  "ratificationVoices": [
+    {
+      "id": "henry",
+      "name": "Patrick Henry",
+      "state": "Virginia",
+      "side": "Against",
+      "docId": "henry-virginia-1788",
+      "note": "Opened against consolidation and the missing bill of rights."
+    },
+    {
+      "id": "smith",
+      "name": "Melancton Smith",
+      "state": "New York",
+      "side": "Against, then for with amendments",
+      "docId": "smith-new-york-1788",
+      "note": "Pressed the representation argument; later helped secure a yes vote."
+    },
+    {
+      "id": "pa-minority",
+      "name": "Pennsylvania minority",
+      "state": "Pennsylvania",
+      "side": "Against",
+      "docId": "pennsylvania-minority",
+      "note": "Losing side’s published dissent after a hurried convention."
     }
   ],
   "ratifications": [
@@ -338,79 +784,92 @@
       "state": "Delaware",
       "date": "1787-12-07",
       "note": "1st",
-      "vote": "30–0"
+      "vote": "30–0",
+      "docId": "ratify-delaware"
     },
     {
       "state": "Pennsylvania",
       "date": "1787-12-12",
       "note": "2nd",
-      "vote": "46–23"
+      "vote": "46–23",
+      "docId": "ratify-pennsylvania"
     },
     {
       "state": "New Jersey",
       "date": "1787-12-18",
       "note": "3rd",
-      "vote": "38–0"
+      "vote": "38–0",
+      "docId": "ratify-new-jersey"
     },
     {
       "state": "Georgia",
       "date": "1788-01-02",
       "note": "4th",
-      "vote": "26–0"
+      "vote": "26–0",
+      "docId": "ratify-georgia"
     },
     {
       "state": "Connecticut",
       "date": "1788-01-09",
       "note": "5th",
-      "vote": "128–40"
+      "vote": "128–40",
+      "docId": "ratify-connecticut"
     },
     {
       "state": "Massachusetts",
       "date": "1788-02-06",
       "note": "6th",
-      "vote": "187–168"
+      "vote": "187–168",
+      "docId": "ratify-massachusetts"
     },
     {
       "state": "Maryland",
       "date": "1788-04-28",
       "note": "7th",
-      "vote": "63–11"
+      "vote": "63–11",
+      "docId": "ratify-maryland"
     },
     {
       "state": "South Carolina",
       "date": "1788-05-23",
       "note": "8th",
-      "vote": "149–73"
+      "vote": "149–73",
+      "docId": "ratify-south-carolina"
     },
     {
       "state": "New Hampshire",
       "date": "1788-06-21",
       "note": "9th — the Constitution takes effect among the ratifying states",
-      "vote": "57–47"
+      "vote": "57–47",
+      "docId": "ratify-new-hampshire"
     },
     {
       "state": "Virginia",
       "date": "1788-06-25",
       "note": "10th",
-      "vote": "89–79"
+      "vote": "89–79",
+      "docId": "ratify-virginia"
     },
     {
       "state": "New York",
       "date": "1788-07-26",
       "note": "11th",
-      "vote": "30–27"
+      "vote": "30–27",
+      "docId": "ratify-new-york"
     },
     {
       "state": "North Carolina",
       "date": "1789-11-21",
       "note": "12th",
-      "vote": "194–77"
+      "vote": "194–77",
+      "docId": "ratify-north-carolina"
     },
     {
       "state": "Rhode Island",
       "date": "1790-05-29",
       "note": "13th",
-      "vote": "34–32"
+      "vote": "34–32",
+      "docId": "ratify-rhode-island"
     }
   ]
 }

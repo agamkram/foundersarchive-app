@@ -387,6 +387,7 @@ button, input { font-family: inherit; color: inherit; }
   width: 100%;
   border-collapse: collapse;
   font-size: 0.88rem;
+  margin: 0 0 0.9rem;
 }
 .who-table th, .who-table td {
   text-align: left;
@@ -401,6 +402,77 @@ button, input { font-family: inherit; color: inherit; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
+}
+.who-table-tight td {
+  padding-top: 0.28rem;
+  padding-bottom: 0.28rem;
+}
+.who-grid {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0 0 0.85rem;
+}
+.who-card {
+  text-align: left;
+  padding: 0.7rem 0.75rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.who-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.who-pen {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.who-meta {
+  margin: 0 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.who-note {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.who-papers {
+  margin: 0.45rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  word-break: break-word;
+}
+.who-papers a {
+  color: var(--accent);
+  text-decoration: none;
+  margin-right: 0.2rem;
+}
+.who-papers a:hover,
+.who-papers a:focus-visible {
+  text-decoration: underline;
+}
+.who-papers a.who-disputed {
+  border-bottom: 1px dotted var(--gold);
+}
+.who-state {
+  margin: 0.85rem 0 0.25rem;
+  font-size: 0.95rem;
+  text-align: left;
+}
+.who-status {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.who-status-signed { color: var(--muted); }
+.who-status-refused { color: var(--gold); }
+.who-status-left { color: var(--muted); }
+.who-detail {
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 h2.block {

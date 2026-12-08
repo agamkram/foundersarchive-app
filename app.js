@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = 9;
+  var APP_VERSION = 10;
   var THEME_KEY = "fa-theme";
   var STOP = new Set(
     "a an the of to and in for on with at by from as is was be or that this it its are were been being have has had do does did not no nor but if then so than into over after before between through during without within under about against among each every other more most such own same both few many much very can will just also only once here there when where why how what which who whom whose any all shall may must upon their them they our we you his her him she he".split(" ")
@@ -568,27 +568,218 @@
     main.innerHTML = html;
   }
 
+  function whoMatch(q, parts) {
+    if (!q) return true;
+    return parts.join(" ").toLowerCase().indexOf(q) >= 0;
+  }
+
+  function whoDocLink(id, label) {
+    if (!id) return esc(label || "");
+    return '<a href="#doc/' + esc(id) + '">' + esc(label || id) + "</a>";
+  }
+
+  function whoPaperLinks(nums, disputed) {
+    var mark = {};
+    (disputed || []).forEach(function (n) {
+      mark[n] = true;
+    });
+    return (nums || [])
+      .map(function (n) {
+        var tip = mark[n] ? ' class="who-disputed" title="Disputed authorship"' : "";
+        return (
+          '<a href="#doc/federalist-' +
+          esc(String(n)) +
+          '"' +
+          tip +
+          ">" +
+          esc(String(n)) +
+          "</a>"
+        );
+      })
+      .join(" ");
+  }
+
+  function whoStatusLabel(status) {
+    if (status === "refused") return "Refused";
+    if (status === "left") return "Left early";
+    return "Signed";
+  }
+
   function renderWho() {
-    listTools.hidden = true;
+    listTools.hidden = false;
+    search.placeholder = "Search people, pens, states…";
     var w = state.who || {};
-    var rows = (w.delegates || [])
-      .map(function (d) {
+    var q = state.query.toLowerCase().trim();
+    var html = "";
+
+    html += '<h2 class="block">Who wrote The Federalist</h2><p class="lede">' + esc(w.authorshipNote || "") + "</p>";
+    var fedCards = (w.federalistAuthors || [])
+      .filter(function (a) {
+        return whoMatch(q, [a.name, a.pen, a.note, (a.papers || []).join(" ")]);
+      })
+      .map(function (a) {
+        return (
+          '<article class="who-card">' +
+          "<h3>" +
+          esc(a.name) +
+          ' <span class="who-pen">as ' +
+          esc(a.pen) +
+          "</span></h3><p class=\"who-note\">" +
+          esc(a.note || "") +
+          '</p><p class="who-papers">' +
+          whoPaperLinks(a.papers, a.disputed || w.disputed) +
+          "</p></article>"
+        );
+      })
+      .join("");
+    if (fedCards) html += '<div class="who-grid">' + fedCards + "</div>";
+    else if (q) html += '<p class="empty">No Federalist authors match.</p>';
+
+    html += '<h2 class="block">Anti-Federalist pens</h2><p class="lede">Anonymous essays against the plan — and the three Convention men who refused to sign.</p>';
+    var antiCards = (w.antiPens || [])
+      .filter(function (p) {
+        return whoMatch(q, [p.pen, p.attributed, p.series, p.note]);
+      })
+      .map(function (p) {
+        return (
+          '<article class="who-card">' +
+          "<h3>" +
+          whoDocLink(p.firstId, p.pen) +
+          "</h3><p class=\"who-meta\">" +
+          esc(p.attributed || "") +
+          '</p><p class="who-note">' +
+          esc(p.note || "") +
+          "</p></article>"
+        );
+      })
+      .join("");
+    if (antiCards) html += '<div class="who-grid">' + antiCards + "</div>";
+    else if (q) html += '<p class="empty">No Anti-Federalist pens match.</p>';
+
+    html += '<h2 class="block">Charters and later voices</h2>';
+    var charterCards = (w.charterVoices || [])
+      .filter(function (c) {
+        return whoMatch(q, [c.name, c.role, c.note]);
+      })
+      .map(function (c) {
+        return (
+          '<article class="who-card">' +
+          "<h3>" +
+          whoDocLink(c.docId, c.name) +
+          "</h3><p class=\"who-meta\">" +
+          esc(c.role || "") +
+          '</p><p class="who-note">' +
+          esc(c.note || "") +
+          "</p></article>"
+        );
+      })
+      .join("");
+    if (charterCards) html += '<div class="who-grid">' + charterCards + "</div>";
+    else if (q) html += '<p class="empty">No charter voices match.</p>';
+
+    html +=
+      '<h2 class="block">Philadelphia Convention</h2><p class="lede">' +
+      esc(w.conventionNote || "") +
+      "</p>";
+    var roleRows = (w.conventionRoles || [])
+      .filter(function (r) {
+        return whoMatch(q, [r.name, r.role]);
+      })
+      .map(function (r) {
         return (
           "<tr><td>" +
-          esc(d.name) +
+          (r.docId ? whoDocLink(r.docId, r.name) : esc(r.name)) +
           "</td><td>" +
-          esc(d.state) +
-          "</td><td>" +
-          (d.signed ? "signed" : "did not sign") +
+          esc(r.role || "") +
           "</td></tr>"
         );
       })
       .join("");
+    if (roleRows) {
+      html +=
+        '<table class="who-table"><thead><tr><th>Role</th><th></th></tr></thead><tbody>' +
+        roleRows +
+        "</tbody></table>";
+    }
+
+    var order = w.stateOrder || [];
+    var byState = {};
+    (w.delegates || []).forEach(function (d) {
+      if (!byState[d.state]) byState[d.state] = [];
+      byState[d.state].push(d);
+    });
+    var stateBlocks = "";
+    order.forEach(function (st) {
+      var people = (byState[st] || []).filter(function (d) {
+        return whoMatch(q, [d.name, d.state, d.role, d.note, d.status, whoStatusLabel(d.status)]);
+      });
+      if (!people.length) return;
+      var rows = people
+        .map(function (d) {
+          var name = d.docId ? whoDocLink(d.docId, d.name) : esc(d.name);
+          var detail = d.role || d.note || "";
+          return (
+            "<tr><td>" +
+            name +
+            '</td><td><span class="who-status who-status-' +
+            esc(d.status || "signed") +
+            '">' +
+            esc(whoStatusLabel(d.status)) +
+            "</span>" +
+            (detail ? '<span class="who-detail"> · ' + esc(detail) + "</span>" : "") +
+            "</td></tr>"
+          );
+        })
+        .join("");
+      stateBlocks +=
+        '<h3 class="who-state">' +
+        esc(st) +
+        '</h3><table class="who-table who-table-tight"><tbody>' +
+        rows +
+        "</tbody></table>";
+    });
+    if (stateBlocks) {
+      html += stateBlocks;
+      if (!q) {
+        html +=
+          '<p class="lede">Rhode Island sent no delegates. William Jackson served as secretary and was not a voting member.</p>';
+      }
+    } else if (q) {
+      html += '<p class="empty">No Convention delegates match.</p>';
+    }
+
+    html += '<h2 class="block">Ratification voices</h2>';
+    var ratVoiceCards = (w.ratificationVoices || [])
+      .filter(function (v) {
+        return whoMatch(q, [v.name, v.state, v.side, v.note]);
+      })
+      .map(function (v) {
+        return (
+          '<article class="who-card">' +
+          "<h3>" +
+          whoDocLink(v.docId, v.name) +
+          "</h3><p class=\"who-meta\">" +
+          esc(v.state || "") +
+          " · " +
+          esc(v.side || "") +
+          '</p><p class="who-note">' +
+          esc(v.note || "") +
+          "</p></article>"
+        );
+      })
+      .join("");
+    if (ratVoiceCards) html += '<div class="who-grid">' + ratVoiceCards + "</div>";
+    else if (q) html += '<p class="empty">No ratification voices match.</p>';
+
+    html += '<h2 class="block">State ratification</h2>';
     var rats = (w.ratifications || [])
+      .filter(function (r) {
+        return whoMatch(q, [r.state, r.note, r.vote, r.date]);
+      })
       .map(function (r) {
         return (
           "<tr><td>" +
-          esc(r.state) +
+          (r.docId ? whoDocLink(r.docId, r.state) : esc(r.state)) +
           "</td><td>" +
           esc(prettyDate(r.date)) +
           "</td><td>" +
@@ -599,18 +790,16 @@
         );
       })
       .join("");
-    main.innerHTML =
-      '<h2 class="block">Who wrote The Federalist</h2><p class="lede">' +
-      esc(w.authorshipNote || "") +
-      "</p>" +
-      '<h2 class="block">Convention attendance</h2><p class="lede">Twelve states sent 55 men. Rhode Island sent no one. Thirty-nine signed on September 17.</p>' +
-      '<table class="who-table"><thead><tr><th>Delegate</th><th>State</th><th></th></tr></thead><tbody>' +
-      rows +
-      "</tbody></table>" +
-      '<h2 class="block">State ratification</h2>' +
-      '<table class="who-table"><thead><tr><th>State</th><th>Date</th><th>Vote</th><th></th></tr></thead><tbody>' +
-      rats +
-      "</tbody></table>";
+    if (rats) {
+      html +=
+        '<table class="who-table"><thead><tr><th>State</th><th>Date</th><th>Vote</th><th></th></tr></thead><tbody>' +
+        rats +
+        "</tbody></table>";
+    } else if (q) {
+      html += '<p class="empty">No ratifications match.</p>';
+    }
+
+    main.innerHTML = html;
   }
 
   function renderGlossary() {
@@ -931,10 +1120,13 @@
       state.mode = btn.getAttribute("data-mode");
       state.focus = null;
       state.compare = null;
-      if (state.mode !== "list" && state.mode !== "glossary") {
+      if (state.mode !== "list" && state.mode !== "glossary" && state.mode !== "who") {
         state.query = "";
         search.value = "";
       }
+      if (state.mode === "list") search.placeholder = "Search the documents…";
+      else if (state.mode === "glossary") search.placeholder = "Search terms…";
+      else if (state.mode === "who") search.placeholder = "Search people, pens, states…";
       writeHash();
       render();
       window.scrollTo(0, 0);

@@ -482,6 +482,293 @@ AUTHORSHIP_NOTE = (
     "Papers 18–20, 49–58, and 62–63 are marked disputed because Hamilton’s 1802 Hopkins list claimed them."
 )
 
+JAY_PAPERS = [2, 3, 4, 5, 64]
+MADISON_PAPERS = [10, 14, *range(18, 21), *range(37, 59), 62, 63]
+DISPUTED_PAPERS = [18, 19, 20, *range(49, 59), 62, 63]
+HAMILTON_PAPERS = [n for n in range(1, 86) if n not in set(JAY_PAPERS) | set(MADISON_PAPERS)]
+
+# Extra Convention facts keyed by delegate name.
+DELEGATE_NOTES = {
+    "George Washington": {"role": "President of the Convention", "status": "signed"},
+    "William Jackson": {"role": "Secretary", "status": "secretary"},  # not in DELEGATES list
+    "James Madison Jr.": {"role": "Floor notes; Virginia Plan circle", "status": "signed", "docId": "convention-1787-05-29"},
+    "Edmund Randolph": {"role": "Presented the Virginia Plan", "status": "refused", "note": "Present at the end; refused to sign.", "docId": "virginia-plan"},
+    "William Paterson": {"role": "Presented the New Jersey Plan", "status": "signed", "docId": "new-jersey-plan"},
+    "Alexander Hamilton": {"role": "Presented his own plan; later Publius", "status": "signed", "docId": "hamilton-plan"},
+    "Gouverneur Morris": {"role": "Committee of Style — final prose of the Constitution", "status": "signed"},
+    "George Mason": {"status": "refused", "note": "Refused to sign; demanded a bill of rights.", "docId": "mason-objections"},
+    "Elbridge Gerry": {"status": "refused", "note": "Refused to sign; wrote Massachusetts with his objections.", "docId": "gerry-objections"},
+    "Robert Yates": {"status": "left", "note": "Left in July with Lansing; later linked to Brutus.", "docId": "brutus-i"},
+    "John Lansing Jr.": {"status": "left", "note": "Left in July with Yates; opposed the national plan."},
+    "Luther Martin": {"status": "left", "note": "Left before the signing; published Genuine Information.", "docId": "luther-martin"},
+    "Oliver Ellsworth": {"status": "left", "note": "Left in late August; later a leading Federalist."},
+    "Caleb Strong": {"status": "left", "note": "Left in late August for home."},
+    "William Richardson Davie": {"status": "left", "note": "Left before the end."},
+    "Alexander Martin": {"status": "left", "note": "Left before the end."},
+    "George Wythe": {"status": "left", "note": "Left early for a family illness."},
+    "James McClurg": {"status": "left", "note": "Left before the signing."},
+    "William Pierce": {"status": "left", "note": "Left before the signing; left character sketches of delegates."},
+    "William Houston": {"status": "left", "note": "Attended briefly; did not return to sign."},
+    "William Houstoun": {"status": "left", "note": "Left before the signing."},
+    "John Francis Mercer": {"status": "left", "note": "Arrived late, left early; opposed the plan."},
+    "John Dickinson": {"note": "Ill on signing day; George Read signed for him.", "status": "signed"},
+}
+
+ANTI_PENS = [
+    {
+        "id": "brutus",
+        "pen": "Brutus",
+        "attributed": "Often attributed to Robert Yates",
+        "series": "Brutus",
+        "firstId": "brutus-i",
+        "note": "The strongest Anti-Federalist case against a large republic, necessary-and-proper, and life-tenured judges.",
+    },
+    {
+        "id": "federal-farmer",
+        "pen": "Federal Farmer",
+        "attributed": "Attributed to Melancton Smith or Richard Henry Lee",
+        "series": "Federal Farmer",
+        "firstId": "federal-farmer-i",
+        "note": "On consolidation, thin representation, and the missing bill of rights.",
+    },
+    {
+        "id": "centinel",
+        "pen": "Centinel",
+        "attributed": "Samuel Bryan",
+        "series": "Centinel",
+        "firstId": "centinel-i",
+        "note": "Pennsylvania essays: the plan as aristocracy without rights.",
+    },
+    {
+        "id": "cato",
+        "pen": "Cato",
+        "attributed": "Often attributed to George Clinton",
+        "series": "Cato",
+        "firstId": "cato-i",
+        "note": "New York essays against haste and a dangerous executive.",
+    },
+    {
+        "id": "agrippa",
+        "pen": "Agrippa",
+        "attributed": "Often attributed to James Winthrop",
+        "series": "Agrippa",
+        "firstId": "agrippa-i",
+        "note": "Massachusetts essays for state commerce and against distant power.",
+    },
+    {
+        "id": "john-dewitt",
+        "pen": "John DeWitt",
+        "attributed": "Unknown Massachusetts writer",
+        "series": "John DeWitt",
+        "firstId": "john-dewitt-i",
+        "note": "Massachusetts series on haste, consolidation, and missing rights.",
+    },
+    {
+        "id": "mason",
+        "pen": "George Mason",
+        "attributed": "Signed his own name",
+        "series": "Signers who refused",
+        "firstId": "mason-objections",
+        "note": "Convention delegate who refused to sign without a bill of rights.",
+    },
+    {
+        "id": "gerry",
+        "pen": "Elbridge Gerry",
+        "attributed": "Signed his own name",
+        "series": "Signers who refused",
+        "firstId": "gerry-objections",
+        "note": "Massachusetts delegate; refused to sign and explained why to his state.",
+    },
+    {
+        "id": "luther-martin",
+        "pen": "Luther Martin",
+        "attributed": "Signed his own name",
+        "series": "Signers who refused",
+        "firstId": "luther-martin",
+        "note": "Maryland attorney general; left Philadelphia and published Genuine Information.",
+    },
+]
+
+CHARTER_VOICES = [
+    {
+        "id": "jefferson",
+        "name": "Thomas Jefferson",
+        "role": "Principal draft of the Declaration",
+        "docId": "declaration",
+        "note": "Committee of Five; Jefferson’s draft is the famous text.",
+    },
+    {
+        "id": "mason-rights",
+        "name": "George Mason",
+        "role": "Virginia Declaration of Rights",
+        "docId": "virginia-declaration",
+        "note": "1776 state bill of rights that shaped later American rights language.",
+    },
+    {
+        "id": "adams-mass",
+        "name": "John Adams",
+        "role": "Draft of the Massachusetts Constitution",
+        "docId": "massachusetts-constitution",
+        "note": "1780 constitution still in force; its Declaration of Rights is a model.",
+    },
+    {
+        "id": "washington-farewell",
+        "name": "George Washington",
+        "role": "Farewell Address",
+        "docId": "washington-farewell",
+        "note": "Left office warning against party spirit and permanent foreign alliances.",
+    },
+]
+
+RATIFICATION_VOICES = [
+    {
+        "id": "henry",
+        "name": "Patrick Henry",
+        "state": "Virginia",
+        "side": "Against",
+        "docId": "henry-virginia-1788",
+        "note": "Opened against consolidation and the missing bill of rights.",
+    },
+    {
+        "id": "smith",
+        "name": "Melancton Smith",
+        "state": "New York",
+        "side": "Against, then for with amendments",
+        "docId": "smith-new-york-1788",
+        "note": "Pressed the representation argument; later helped secure a yes vote.",
+    },
+    {
+        "id": "pa-minority",
+        "name": "Pennsylvania minority",
+        "state": "Pennsylvania",
+        "side": "Against",
+        "docId": "pennsylvania-minority",
+        "note": "Losing side’s published dissent after a hurried convention.",
+    },
+]
+
+CONVENTION_NOTE = (
+    "Twelve states sent 55 men. Rhode Island sent no one. "
+    "Thirty-nine signed on September 17. Three refused. Others had already left."
+)
+
+STATE_ORDER = [
+    "Connecticut",
+    "Delaware",
+    "Georgia",
+    "Maryland",
+    "Massachusetts",
+    "New Hampshire",
+    "New Jersey",
+    "New York",
+    "North Carolina",
+    "Pennsylvania",
+    "South Carolina",
+    "Virginia",
+]
+
+
+REFUSED_SIGNERS = {"George Mason", "Elbridge Gerry", "Edmund Randolph"}
+
+RATIFY_DOC = {
+    "Delaware": "ratify-delaware",
+    "Pennsylvania": "ratify-pennsylvania",
+    "New Jersey": "ratify-new-jersey",
+    "Georgia": "ratify-georgia",
+    "Connecticut": "ratify-connecticut",
+    "Massachusetts": "ratify-massachusetts",
+    "Maryland": "ratify-maryland",
+    "South Carolina": "ratify-south-carolina",
+    "New Hampshire": "ratify-new-hampshire",
+    "Virginia": "ratify-virginia",
+    "New York": "ratify-new-york",
+    "North Carolina": "ratify-north-carolina",
+    "Rhode Island": "ratify-rhode-island",
+}
+
+
+def build_who() -> dict:
+    disputed = set(DISPUTED_PAPERS)
+    delegates = []
+    for name, state, signed in DELEGATES:
+        extra = DELEGATE_NOTES.get(name, {})
+        if name in REFUSED_SIGNERS or extra.get("status") == "refused":
+            status = "refused"
+        elif signed:
+            status = "signed"
+        else:
+            status = "left"
+        item = {
+            "name": name,
+            "state": state,
+            "signed": signed,
+            "status": status,
+        }
+        if extra.get("role"):
+            item["role"] = extra["role"]
+        if extra.get("note"):
+            item["note"] = extra["note"]
+        if extra.get("docId"):
+            item["docId"] = extra["docId"]
+        delegates.append(item)
+
+    return {
+        "authorshipNote": AUTHORSHIP_NOTE,
+        "conventionNote": CONVENTION_NOTE,
+        "stateOrder": STATE_ORDER,
+        "federalistAuthors": [
+            {
+                "id": "hamilton",
+                "name": "Alexander Hamilton",
+                "pen": "Publius",
+                "papers": HAMILTON_PAPERS,
+                "note": "Wrote the largest share. Opens and closes the series.",
+            },
+            {
+                "id": "madison",
+                "name": "James Madison",
+                "pen": "Publius",
+                "papers": MADISON_PAPERS,
+                "note": "Large-republic theory, structure of the government, and many middle papers.",
+                "disputed": [n for n in MADISON_PAPERS if n in disputed],
+            },
+            {
+                "id": "jay",
+                "name": "John Jay",
+                "pen": "Publius",
+                "papers": JAY_PAPERS,
+                "note": "Fewer papers; several early numbers on foreign danger and Union.",
+            },
+        ],
+        "disputed": DISPUTED_PAPERS,
+        "jay": JAY_PAPERS,
+        "madison": MADISON_PAPERS,
+        "hamilton": HAMILTON_PAPERS,
+        "antiPens": ANTI_PENS,
+        "charterVoices": CHARTER_VOICES,
+        "conventionRoles": [
+            {"name": "George Washington", "role": "President of the Convention", "docId": "constitution"},
+            {"name": "William Jackson", "role": "Secretary (not a voting delegate)"},
+            {"name": "Edmund Randolph", "role": "Opened with the Virginia Plan", "docId": "virginia-plan"},
+            {"name": "William Paterson", "role": "New Jersey Plan", "docId": "new-jersey-plan"},
+            {"name": "Alexander Hamilton", "role": "Hamilton Plan", "docId": "hamilton-plan"},
+            {"name": "Gouverneur Morris", "role": "Committee of Style — final wording"},
+            {"name": "James Madison Jr.", "role": "Fullest notes of the debates", "docId": "convention-1787-05-29"},
+        ],
+        "delegates": delegates,
+        "ratificationVoices": RATIFICATION_VOICES,
+        "ratifications": [
+            {
+                "state": s,
+                "date": d,
+                "note": note,
+                "vote": vote,
+                "docId": RATIFY_DOC[s],
+            }
+            for s, d, note, vote in RATIFICATIONS
+        ],
+    }
+
 FED_SUMMARIES = {
     1: "Hamilton opens the series: the Union is in danger, and the new plan deserves a fair hearing.",
     2: "Jay on the country as one people, already bound by geography, war, and habit.",
