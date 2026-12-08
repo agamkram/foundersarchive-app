@@ -1042,7 +1042,7 @@ def main() -> int:
         },
     )
     write_json("faq.json", {"items": FAQ})
-    write_json("then-now.json", {"items": THEN_NOW})
+    write_json("then-now.json", {"items": sorted(THEN_NOW, key=lambda x: (x["year"], x["case"]))})
     write_json(
         "glossary.json",
         {"items": [{"id": re.sub(r"[^a-z]+", "-", t.lower()), "term": t, "def": d} for t, d in GLOSSARY]},

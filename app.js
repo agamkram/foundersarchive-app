@@ -2,7 +2,6 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = 10;
   var THEME_KEY = "fa-theme";
   var STOP = new Set(
     "a an the of to and in for on with at by from as is was be or that this it its are were been being have has had do does did not no nor but if then so than into over after before between through during without within under about against among each every other more most such own same both few many much very can will just also only once here there when where why how what which who whom whose any all shall may must upon their them they our we you his her him she he".split(" ")
@@ -50,7 +49,7 @@
     who: null,
     fuse: null,
     query: "",
-    theme: document.documentElement.getAttribute("data-theme") || "dark",
+    theme: document.documentElement.getAttribute("data-theme") || "light",
     mode: "list",
     focus: null,
     compare: null,
@@ -144,7 +143,7 @@
       localStorage.setItem(THEME_KEY, next);
     } catch (e) {}
     var btn = document.getElementById("btn-theme");
-    if (btn) btn.textContent = next === "dark" ? "L" : "D";
+    if (btn) btn.textContent = next === "dark" ? "Light" : "Dark";
   }
 
   function parseHash() {
@@ -426,6 +425,7 @@
 
   function renderList() {
     listTools.hidden = false;
+    setSearchPlaceholder("list");
     var docs = filteredDocs();
     if (!docs.length) {
       main.innerHTML = '<p class="empty">Nothing matches.</p>';
@@ -518,10 +518,34 @@
     }
   }
 
+  function textMatch(q, parts) {
+    if (!q) return true;
+    return parts.join(" ").toLowerCase().indexOf(q) >= 0;
+  }
+
+  function setSearchPlaceholder(mode) {
+    if (mode === "glossary") search.placeholder = "Search terms…";
+    else if (mode === "who") search.placeholder = "Search people, pen names, states…";
+    else if (mode === "faq") search.placeholder = "Search questions…";
+    else if (mode === "then") search.placeholder = "Search cases…";
+    else if (mode === "originals") search.placeholder = "Search scans…";
+    else if (mode === "flags") search.placeholder = "Search flags…";
+    else search.placeholder = "Search the texts…";
+  }
+
   function renderFaq() {
-    listTools.hidden = true;
+    listTools.hidden = false;
+    setSearchPlaceholder("faq");
+    var q = state.query.toLowerCase().trim();
+    var items = state.faq.filter(function (item) {
+      return textMatch(q, [item.q, item.a, item.left, item.right]);
+    });
+    if (!items.length) {
+      main.innerHTML = '<p class="empty">Nothing matches.</p>';
+      return;
+    }
     var html = '<p class="lede">Common questions, each paired with two readings.</p>';
-    state.faq.forEach(function (item) {
+    items.forEach(function (item) {
       var open = state.focus === item.id;
       html +=
         '<details class="row" data-faq="' +
@@ -542,9 +566,25 @@
   }
 
   function renderThen() {
-    listTools.hidden = true;
-    var html = '<p class="lede">A clause as written, beside a later famous case. Pairing, not a verdict.</p>';
-    state.thenNow.forEach(function (item) {
+    listTools.hidden = false;
+    setSearchPlaceholder("then");
+    var q = state.query.toLowerCase().trim();
+    var items = state.thenNow.filter(function (item) {
+      return textMatch(q, [
+        item.case,
+        item.clauseLabel,
+        item.cite,
+        String(item.year || ""),
+        item.then,
+        item.now,
+      ]);
+    });
+    if (!items.length) {
+      main.innerHTML = '<p class="empty">Nothing matches.</p>';
+      return;
+    }
+    var html = '<p class="lede">A clause as written, beside a later famous case.</p>';
+    items.forEach(function (item) {
       var open = state.focus === item.id;
       html +=
         '<details class="row" data-then="' +
@@ -569,8 +609,7 @@
   }
 
   function whoMatch(q, parts) {
-    if (!q) return true;
-    return parts.join(" ").toLowerCase().indexOf(q) >= 0;
+    return textMatch(q, parts);
   }
 
   function whoDocLink(id, label) {
@@ -607,7 +646,7 @@
 
   function renderWho() {
     listTools.hidden = false;
-    search.placeholder = "Search people, pens, states…";
+    setSearchPlaceholder("who");
     var w = state.who || {};
     var q = state.query.toLowerCase().trim();
     var html = "";
@@ -635,7 +674,7 @@
     if (fedCards) html += '<div class="who-grid">' + fedCards + "</div>";
     else if (q) html += '<p class="empty">No Federalist authors match.</p>';
 
-    html += '<h2 class="block">Anti-Federalist pens</h2><p class="lede">Anonymous essays against the plan — and the three Convention men who refused to sign.</p>';
+    html += '<h2 class="block">Anti-Federalist pen names</h2><p class="lede">Anonymous essays against the plan — and the three Convention men who refused to sign.</p>';
     var antiCards = (w.antiPens || [])
       .filter(function (p) {
         return whoMatch(q, [p.pen, p.attributed, p.series, p.note]);
@@ -654,7 +693,7 @@
       })
       .join("");
     if (antiCards) html += '<div class="who-grid">' + antiCards + "</div>";
-    else if (q) html += '<p class="empty">No Anti-Federalist pens match.</p>';
+    else if (q) html += '<p class="empty">No Anti-Federalist pen names match.</p>';
 
     html += '<h2 class="block">Charters and later voices</h2>';
     var charterCards = (w.charterVoices || [])
@@ -804,10 +843,10 @@
 
   function renderGlossary() {
     listTools.hidden = false;
+    setSearchPlaceholder("glossary");
     var q = state.query.toLowerCase().trim();
     var items = state.glossary.filter(function (g) {
-      if (!q) return true;
-      return g.term.toLowerCase().indexOf(q) >= 0 || g.def.toLowerCase().indexOf(q) >= 0;
+      return textMatch(q, [g.term, g.def]);
     });
     if (!items.length) {
       main.innerHTML = '<p class="empty">Nothing matches.</p>';
@@ -870,7 +909,8 @@
   }
 
   function renderOriginals() {
-    listTools.hidden = true;
+    listTools.hidden = false;
+    setSearchPlaceholder("originals");
     var pack = state.originals;
     if (!pack || !pack.items || !pack.items.length) {
       main.innerHTML =
@@ -878,7 +918,8 @@
       return;
     }
 
-    var focus = state.focus ? originalsById(state.focus) : null;
+    var q = state.query.toLowerCase().trim();
+    var focus = !q && state.focus ? originalsById(state.focus) : null;
     if (focus) {
       var series = originalsSeries(focus);
       var idx = 0;
@@ -946,13 +987,18 @@
       },
       { title: "Bill of Rights", ids: ["bill-of-rights"] },
     ];
+    var shown = 0;
     groups.forEach(function (g) {
       var cards = g.ids
         .map(function (id) {
           return originalsById(id);
         })
-        .filter(Boolean);
+        .filter(Boolean)
+        .filter(function (item) {
+          return textMatch(q, [item.title, item.label, item.note, item.series]);
+        });
       if (!cards.length) return;
+      shown += cards.length;
       html += '<h2 class="group-h">' + esc(g.title) + "</h2><div class=\"orig-grid\">";
       cards.forEach(function (item) {
         html +=
@@ -966,6 +1012,10 @@
       });
       html += "</div>";
     });
+    if (!shown) {
+      main.innerHTML = '<p class="empty">Nothing matches.</p>';
+      return;
+    }
     html +=
       '<p class="source-line">' +
       esc(pack.credit || "") +
@@ -985,15 +1035,24 @@
   }
 
   function renderFlags() {
-    listTools.hidden = true;
+    listTools.hidden = false;
+    setSearchPlaceholder("flags");
     var pack = state.flags;
     if (!pack || !pack.items || !pack.items.length) {
       main.innerHTML =
         '<p class="empty">Flags are not in this bake yet. Run <code>python3 scripts/fetch-flags.py</code>.</p>';
       return;
     }
-    var items = pack.items;
-    var focus = state.focus ? flagsById(state.focus) : null;
+    var q = state.query.toLowerCase().trim();
+    var items = pack.items.filter(function (item) {
+      return textMatch(q, [
+        item.title,
+        item.years,
+        item.note,
+        item.stars != null ? String(item.stars) + " stars" : "",
+      ]);
+    });
+    var focus = !q && state.focus ? flagsById(state.focus) : null;
     if (focus) {
       var idx = 0;
       items.forEach(function (f, i) {
@@ -1041,6 +1100,10 @@
       return;
     }
 
+    if (!items.length) {
+      main.innerHTML = '<p class="empty">Nothing matches.</p>';
+      return;
+    }
     var html =
       '<p class="lede">' +
       esc(pack.note || "United States flags from the founding era to today.") +
@@ -1120,13 +1183,9 @@
       state.mode = btn.getAttribute("data-mode");
       state.focus = null;
       state.compare = null;
-      if (state.mode !== "list" && state.mode !== "glossary" && state.mode !== "who") {
-        state.query = "";
-        search.value = "";
-      }
-      if (state.mode === "list") search.placeholder = "Search the documents…";
-      else if (state.mode === "glossary") search.placeholder = "Search terms…";
-      else if (state.mode === "who") search.placeholder = "Search people, pens, states…";
+      state.query = "";
+      search.value = "";
+      setSearchPlaceholder(state.mode);
       writeHash();
       render();
       window.scrollTo(0, 0);
@@ -1141,6 +1200,14 @@
   var searchTimer = 0;
   search.addEventListener("input", function () {
     state.query = search.value;
+    if (
+      state.query.trim() &&
+      state.focus &&
+      (state.mode === "originals" || state.mode === "flags")
+    ) {
+      state.focus = null;
+      writeHash();
+    }
     clearTimeout(searchTimer);
     searchTimer = setTimeout(render, 80);
   });
@@ -1174,8 +1241,15 @@
       state.originals = pack[5] || { items: [] };
       state.flags = pack[6] || { items: [] };
       buildFuse();
-      document.getElementById("ver").textContent = "v" + APP_VERSION;
-      applyHash();
+      state.mode = "list";
+      state.focus = null;
+      state.compare = null;
+      state.query = "";
+      search.value = "";
+      setSearchPlaceholder("list");
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      writeHash();
+      render();
       if (!state.docs.length) showBanner("The bake has not landed any documents yet.");
     })
     .catch(function (err) {
@@ -1185,7 +1259,12 @@
 
   if (!/^(localhost|127\.0\.0\.1|\d+\.\d+\.\d+\.\d+)$/.test(location.hostname || "")) {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
+      navigator.serviceWorker
+        .register("/sw.js", { updateViaCache: "none" })
+        .then(function (reg) {
+          reg.update();
+        })
+        .catch(function () {});
     }
   }
 })();

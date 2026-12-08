@@ -125,6 +125,48 @@
       "a": "Madison hoped a large republic would break factions into many interests. Washington later warns that party spirit, and North–South splits, can still tear the country apart.",
       "left": "federalist-10",
       "right": "washington-farewell"
+    },
+    {
+      "id": "great-compromise",
+      "q": "How did the Convention settle big states vs small states?",
+      "a": "The Virginia Plan weighted both houses by population. The New Jersey Plan kept equal state votes. The bargain was a House by people and a Senate by states — the Connecticut Compromise.",
+      "left": "virginia-plan",
+      "right": "new-jersey-plan"
+    },
+    {
+      "id": "slavery",
+      "q": "What did the Constitution say about slavery?",
+      "a": "It never uses the word. It counted three-fifths of enslaved people for representation and taxes, delayed a ban on the foreign slave trade until 1808, and required return of persons “held to service.” The Thirteenth Amendment later abolished slavery.",
+      "left": "constitution",
+      "right": "amendment-13"
+    },
+    {
+      "id": "supremacy",
+      "q": "Who wins when federal and state law conflict?",
+      "a": "Article VI makes the Constitution, and federal laws and treaties made under it, the supreme law of the land. State judges are bound, even against their own constitutions. Anti-Federalists feared that clause as a blank check.",
+      "left": "constitution",
+      "right": "brutus-i"
+    },
+    {
+      "id": "amendments-how",
+      "q": "How do you change the Constitution?",
+      "a": "Article V: two-thirds of both houses (or a convention called by two-thirds of the states) propose; three-fourths of the states ratify. The Bill of Rights was the first use of that path.",
+      "left": "constitution",
+      "right": "amendment-01"
+    },
+    {
+      "id": "commerce",
+      "q": "How far does the commerce power reach?",
+      "a": "Article I lists power to regulate commerce among the states. Hamilton and Madison treated it as a real national power. How wide “among the states” runs is still the long fight — from steamboats to wheat fields to guns near schools.",
+      "left": "federalist-42",
+      "right": "constitution"
+    },
+    {
+      "id": "veto",
+      "q": "Can the president block a law?",
+      "a": "Yes, with a qualified veto: return the bill with objections. Two-thirds of both houses can override. The Convention rejected an absolute veto and Madison’s national veto on state laws.",
+      "left": "federalist-73",
+      "right": "constitution"
     }
   ]
 }

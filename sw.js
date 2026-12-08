@@ -1,11 +1,11 @@
 /** Local: stay off. Production: versioned shell. */
-const CACHE = "foundersarchive-v9";
+const CACHE = "foundersarchive-v17";
 
 const SHELL = [
   "/",
   "/about.html",
-  "/styles.css?v=10",
-  "/app.js?v=10",
+  "/styles.css?v=14",
+  "/app.js?v=17",
   "/vendor/fuse.min.js?v=1",
   "/data/documents.json",
   "/data/faq.json",

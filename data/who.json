@@ -348,6 +348,20 @@
       "note": "1780 constitution still in force; its Declaration of Rights is a model."
     },
     {
+      "id": "congress-articles",
+      "name": "Continental Congress",
+      "role": "Articles of Confederation",
+      "docId": "articles",
+      "note": "The first federal frame — a league of states the 1787 plan replaced."
+    },
+    {
+      "id": "northwest",
+      "name": "Confederation Congress",
+      "role": "Northwest Ordinance",
+      "docId": "northwest-ordinance",
+      "note": "1787 ordinance for the western territories: republican governments, rights, and a ban on slavery there."
+    },
+    {
       "id": "washington-farewell",
       "name": "George Washington",
       "role": "Farewell Address",
@@ -755,12 +769,36 @@
   ],
   "ratificationVoices": [
     {
+      "id": "wilson",
+      "name": "James Wilson",
+      "state": "Pennsylvania",
+      "side": "For",
+      "docId": "ratify-pennsylvania",
+      "note": "Leading floor voice for the plan in the first big contested convention."
+    },
+    {
+      "id": "pa-minority",
+      "name": "Pennsylvania minority",
+      "state": "Pennsylvania",
+      "side": "Against",
+      "docId": "pennsylvania-minority",
+      "note": "Losing side’s published dissent after a hurried convention."
+    },
+    {
       "id": "henry",
       "name": "Patrick Henry",
       "state": "Virginia",
       "side": "Against",
       "docId": "henry-virginia-1788",
       "note": "Opened against consolidation and the missing bill of rights."
+    },
+    {
+      "id": "randolph-va",
+      "name": "Edmund Randolph",
+      "state": "Virginia",
+      "side": "Against at first, then for",
+      "docId": "ratify-virginia",
+      "note": "Had refused to sign in Philadelphia; in Richmond he supported ratification with amendments."
     },
     {
       "id": "smith",
@@ -771,12 +809,12 @@
       "note": "Pressed the representation argument; later helped secure a yes vote."
     },
     {
-      "id": "pa-minority",
-      "name": "Pennsylvania minority",
-      "state": "Pennsylvania",
-      "side": "Against",
-      "docId": "pennsylvania-minority",
-      "note": "Losing side’s published dissent after a hurried convention."
+      "id": "hamilton-ny",
+      "name": "Alexander Hamilton",
+      "state": "New York",
+      "side": "For",
+      "docId": "ratify-new-york",
+      "note": "Carried the Federalist case in Poughkeepsie after writing as Publius."
     }
   ],
   "ratifications": [

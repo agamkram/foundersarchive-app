@@ -64,7 +64,14 @@ def save_icons() -> None:
     fav32.save(ROOT / "favicon-32.png", "PNG")
     icon_512.resize((64, 64), Image.Resampling.LANCZOS).save(ROOT / "favicon-64.png", "PNG")
     build_icon(512, maskable=True).convert("RGB").save(ROOT / "icon-maskable-512.png", "PNG")
-    fav32.save(ROOT / "favicon.ico", format="ICO", sizes=[(32, 32), (16, 16)])
+    ico_sizes = [(16, 16), (32, 32), (48, 48)]
+    ico_imgs = [icon_512.resize(s, Image.Resampling.LANCZOS) for s in ico_sizes]
+    ico_imgs[-1].save(
+        ROOT / "favicon.ico",
+        format="ICO",
+        sizes=ico_sizes,
+        append_images=ico_imgs[:-1],
+    )
     print("Wrote icons in", ROOT)
 
 

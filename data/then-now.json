@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "id": "chisholm",
+      "case": "Chisholm v. Georgia",
+      "year": 1793,
+      "cite": "2 U.S. 419",
+      "clauseId": "art-3-2",
+      "clauseLabel": "Article III, Section 2",
+      "then": "The judicial power extends to controversies between a state and citizens of another state.",
+      "now": "The Court allowed a suit against Georgia by a citizen of another state. The Eleventh Amendment soon barred most such suits."
+    },
+    {
       "id": "marbury",
       "case": "Marbury v. Madison",
       "year": 1803,
@@ -19,6 +29,16 @@
       "clauseLabel": "Article I, Section 8, Necessary and Proper",
       "then": "Congress may make all laws necessary and proper for carrying into execution its listed powers.",
       "now": "The Court upheld a national bank and barred Maryland from taxing it, reading the clause as a grant of means, not a trap."
+    },
+    {
+      "id": "dartmouth",
+      "case": "Trustees of Dartmouth College v. Woodward",
+      "year": 1819,
+      "cite": "17 U.S. 518",
+      "clauseId": "art-1-10",
+      "clauseLabel": "Article I, Section 10, Contracts",
+      "then": "No state shall pass any law impairing the obligation of contracts.",
+      "now": "The Court treated a college charter as a contract the state could not rewrite at will, protecting private corporate charters from state takeover."
     },
     {
       "id": "gibbons",
@@ -49,6 +69,36 @@
       "clauseLabel": "Fifth Amendment, Due Process",
       "then": "No person shall be deprived of life, liberty, or property, without due process of law.",
       "now": "The Court held that Congress could not bar slavery in the territories, and that Black people could not be citizens of the United States. The Civil War amendments later broke that constitutional order."
+    },
+    {
+      "id": "prize-cases",
+      "case": "The Prize Cases",
+      "year": 1863,
+      "cite": "67 U.S. 635",
+      "clauseId": "art-2-2",
+      "clauseLabel": "Article II, Section 2, Commander in Chief",
+      "then": "The President shall be commander in chief of the Army and Navy of the United States.",
+      "now": "The Court upheld Lincoln’s blockade of Southern ports before Congress formally declared war, reading the commander-in-chief power to meet rebellion as war in fact."
+    },
+    {
+      "id": "milligan",
+      "case": "Ex parte Milligan",
+      "year": 1866,
+      "cite": "71 U.S. 2",
+      "clauseId": "art-1-9",
+      "clauseLabel": "Article I, Section 9, Habeas Corpus",
+      "then": "The privilege of the writ of habeas corpus shall not be suspended, unless when in cases of rebellion or invasion the public safety may require it.",
+      "now": "The Court held that military commissions could not try civilians where the civil courts were open, even in wartime."
+    },
+    {
+      "id": "slaughterhouse",
+      "case": "The Slaughter-House Cases",
+      "year": 1873,
+      "cite": "83 U.S. 36",
+      "clauseId": "amdt-14",
+      "clauseLabel": "Fourteenth Amendment, Privileges or Immunities",
+      "then": "No state shall make or enforce any law which shall abridge the privileges or immunities of citizens of the United States.",
+      "now": "The Court read that clause narrowly, leaving most civil rights to state law. Later rights cases mostly traveled through due process and equal protection instead."
     },
     {
       "id": "plessy",
@@ -121,6 +171,16 @@
       "now": "The Court held that state officials could not refuse to carry out Brown. State resistance had to yield to the Constitution as interpreted by the Supreme Court."
     },
     {
+      "id": "mapp",
+      "case": "Mapp v. Ohio",
+      "year": 1961,
+      "cite": "367 U.S. 643",
+      "clauseId": "amdt-4",
+      "clauseLabel": "Fourth Amendment",
+      "then": "The right of the people to be secure against unreasonable searches and seizures shall not be violated.",
+      "now": "The Court held that evidence seized in an illegal search cannot be used in a state criminal trial, applying the exclusionary rule to the states."
+    },
+    {
       "id": "baker",
       "case": "Baker v. Carr",
       "year": 1962,
@@ -151,6 +211,16 @@
       "now": "The Court held that states must provide lawyers to indigent defendants charged with serious crimes, applying the Sixth Amendment to the states."
     },
     {
+      "id": "heart-of-atlanta",
+      "case": "Heart of Atlanta Motel v. United States",
+      "year": 1964,
+      "cite": "379 U.S. 241",
+      "clauseId": "art-1-8-3",
+      "clauseLabel": "Article I, Section 8, Commerce",
+      "then": "Congress may regulate commerce among the states.",
+      "now": "The Court upheld the Civil Rights Act’s ban on racial discrimination in public accommodations as a valid regulation of interstate commerce."
+    },
+    {
       "id": "sullivan",
       "case": "New York Times Co. v. Sullivan",
       "year": 1964,
@@ -169,6 +239,16 @@
       "clauseLabel": "Fifth Amendment",
       "then": "No person shall be compelled in any criminal case to be a witness against himself.",
       "now": "The Court required warnings before custodial interrogation if the statements are to be used at trial."
+    },
+    {
+      "id": "loving",
+      "case": "Loving v. Virginia",
+      "year": 1967,
+      "cite": "388 U.S. 1",
+      "clauseId": "amdt-14",
+      "clauseLabel": "Fourteenth Amendment, Equal Protection",
+      "then": "No state shall deny to any person the equal protection of the laws.",
+      "now": "The Court struck down state bans on interracial marriage as a denial of equal protection and due process."
     },
     {
       "id": "brandenburg",
@@ -219,6 +299,16 @@
       "clauseLabel": "Article I, Section 8, Commerce",
       "then": "Congress may regulate commerce among the states.",
       "now": "The Court struck down a federal ban on guns near schools as beyond the commerce power, the first such limit in decades."
+    },
+    {
+      "id": "printz",
+      "case": "Printz v. United States",
+      "year": 1997,
+      "cite": "521 U.S. 898",
+      "clauseId": "amdt-10",
+      "clauseLabel": "Tenth Amendment",
+      "then": "The powers not delegated to the United States by the Constitution, nor prohibited by it to the states, are reserved to the states respectively, or to the people.",
+      "now": "The Court held that Congress may not commandeer state officers to enforce a federal regulatory program."
     },
     {
       "id": "heller",

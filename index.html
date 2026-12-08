@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#121518" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#e8eaed" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Founders Archive" />
@@ -21,21 +21,21 @@
     content="The founding documents in order: charters, Convention, Federalist and Anti-Federalist, ratification, and amendments."
   />
   <meta property="og:url" content="https://foundersarchive.markmaga.com/" />
-  <meta property="og:image" content="https://foundersarchive.markmaga.com/icon-512.png?v=1" />
+  <meta property="og:image" content="https://foundersarchive.markmaga.com/icon-512.png?v=2" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Founders Archive" />
   <meta
     name="twitter:description"
     content="The founding documents in order: charters, Convention, Federalist and Anti-Federalist, ratification, and amendments."
   />
-  <meta name="twitter:image" content="https://foundersarchive.markmaga.com/icon-512.png?v=1" />
+  <meta name="twitter:image" content="https://foundersarchive.markmaga.com/icon-512.png?v=2" />
   <title>Founders Archive</title>
   <link rel="canonical" href="https://foundersarchive.markmaga.com/" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="favicon.ico?v=1" sizes="32x32" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=1" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
+  <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
   <script>
     (function () {
       try {
@@ -65,31 +65,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Michroma&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
-  <a class="skip" href="#main">Skip to documents</a>
+  <a class="skip" href="#main">Skip to texts</a>
   <div class="wrap" id="wrap">
     <header class="chrome">
       <div class="title-row">
         <button type="button" class="brand" id="brand">Founders Archive</button>
-        <div class="chrome-aside">
-          <button type="button" class="btn" id="btn-theme" title="Switch color" aria-label="Color theme">L</button>
-          <a class="btn about-link" href="about.html" title="About">A</a>
-        </div>
       </div>
       <div class="search-row" id="list-tools">
         <label class="sr-only" for="search">Search</label>
-        <input id="search" type="search" placeholder="Search the documents…" autocomplete="off" enterkeyhint="search" />
+        <input id="search" type="search" placeholder="Search the texts…" autocomplete="off" enterkeyhint="search" />
       </div>
-      <nav class="more" aria-label="Reference">
-        <button type="button" class="more-link" data-mode="list">Documents</button>
-        <button type="button" class="more-link" data-mode="originals">Originals</button>
+      <nav class="more" aria-label="Sections">
+        <button type="button" class="more-link" data-mode="list">Texts</button>
+        <button type="button" class="more-link" data-mode="originals">Scans</button>
         <button type="button" class="more-link" data-mode="flags">Flags</button>
-        <button type="button" class="more-link" data-mode="faq">FAQ</button>
-        <button type="button" class="more-link" data-mode="then">Then / Now</button>
-        <button type="button" class="more-link" data-mode="who">Who</button>
-        <button type="button" class="more-link" data-mode="glossary">Glossary</button>
+        <button type="button" class="more-link" data-mode="faq">Questions</button>
+        <button type="button" class="more-link" data-mode="then">Then &amp; Now</button>
+        <button type="button" class="more-link" data-mode="who">People</button>
+        <button type="button" class="more-link" data-mode="glossary">Terms</button>
+        <a class="more-link" href="about.html">About</a>
+        <button type="button" class="more-link" id="btn-theme" aria-label="Color theme">Dark</button>
       </nav>
     </header>
 
@@ -97,9 +95,12 @@
     <p class="banner" id="banner" hidden></p>
 
     <main id="main"></main>
-    <p class="ver" id="ver">v9</p>
   </div>
   <script src="vendor/fuse.min.js?v=1"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=17"></script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -93,7 +93,6 @@ button, input { font-family: inherit; color: inherit; }
   align-items: center;
   justify-content: center;
   width: 100%;
-  position: relative;
   min-height: 1.6rem;
 }
 
@@ -114,15 +113,6 @@ button, input { font-family: inherit; color: inherit; }
 }
 .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.chrome-aside {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  gap: 0.35rem;
-}
-
 .btn {
   appearance: none;
   display: inline-flex;
@@ -141,8 +131,6 @@ button, input { font-family: inherit; color: inherit; }
   cursor: pointer;
 }
 .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.about-link { line-height: 1.85rem; }
 
 .search-row {
   width: 100%;
@@ -176,6 +164,7 @@ button, input { font-family: inherit; color: inherit; }
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.02em;
+  text-decoration: none;
   cursor: pointer;
 }
 .more-link[aria-pressed="true"] {
@@ -485,14 +474,6 @@ h2.block {
   color: var(--muted);
   padding: 1.2rem 0;
   text-align: center;
-}
-
-.ver {
-  margin: 1.4rem 0 0;
-  text-align: center;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--muted);
 }
 
 .about-page .chrome { margin-bottom: 0.6rem; }

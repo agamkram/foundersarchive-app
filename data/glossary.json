@@ -1,19 +1,69 @@
 {
   "items": [
     {
-      "id": "attainder",
-      "term": "attainder",
-      "def": "A legislative act that declares a person guilty and inflicts punishment without a trial. The Constitution forbids bills of attainder."
+      "id": "advice-and-consent",
+      "term": "advice and consent",
+      "def": "The Senate’s role in treaties and high appointments: the president nominates or negotiates; the Senate must approve."
+    },
+    {
+      "id": "amendment",
+      "term": "amendment",
+      "def": "A formal change to the Constitution under Article V. The first ten amendments are the Bill of Rights."
+    },
+    {
+      "id": "anti-federalists",
+      "term": "Anti-Federalists",
+      "def": "Writers and speakers who opposed ratifying the 1787 Constitution without major changes — often a bill of rights and tighter limits on national power."
+    },
+    {
+      "id": "apportionment",
+      "term": "apportionment",
+      "def": "How seats in the House (and once direct taxes) are divided among the states by population."
+    },
+    {
+      "id": "appropriation",
+      "term": "appropriation",
+      "def": "A law that sets aside money to be spent. No money may leave the Treasury without one."
+    },
+    {
+      "id": "articles-of-confederation",
+      "term": "Articles of Confederation",
+      "def": "The first U.S. frame of government (in force 1781–1789): a league of sovereign states with a weak Congress and no separate executive or national courts."
+    },
+    {
+      "id": "bicameral",
+      "term": "bicameral",
+      "def": "A legislature with two houses. Congress is bicameral: House and Senate."
     },
     {
       "id": "bill-of-attainder",
       "term": "bill of attainder",
-      "def": "A law that names a person or group and punishes them. Article I bans them for Congress and the states."
+      "def": "A law that names a person or group and punishes them without a judicial trial. Article I bans them for Congress and the states."
+    },
+    {
+      "id": "bill-of-rights",
+      "term": "Bill of Rights",
+      "def": "The first ten amendments, ratified in 1791, listing rights against the federal government. Most now also limit the states through the Fourteenth Amendment."
     },
     {
       "id": "capitation",
       "term": "capitation",
       "def": "A head tax: so much per person. Direct taxes, including capitations, had to be apportioned among the states until the Sixteenth Amendment."
+    },
+    {
+      "id": "checks-and-balances",
+      "term": "checks and balances",
+      "def": "The design by which each branch can block or slow the others — vetoes, appointments, impeachment, judicial review — so ambition counters ambition."
+    },
+    {
+      "id": "commerce-clause",
+      "term": "commerce clause",
+      "def": "Article I, Section 8: Congress may regulate commerce with foreign nations, among the states, and with the Indian tribes."
+    },
+    {
+      "id": "committee-of-style",
+      "term": "Committee of Style",
+      "def": "The Convention committee, led in practice by Gouverneur Morris, that polished the final wording of the Constitution in September 1787."
     },
     {
       "id": "compact",
@@ -26,9 +76,39 @@
       "def": "A league of sovereign states. The 1777–1789 government was one; opponents of the 1787 plan said the new system was a consolidation, not a confederacy."
     },
     {
+      "id": "connecticut-compromise",
+      "term": "Connecticut Compromise",
+      "def": "The Convention bargain: House seats by population, equal state votes in the Senate. Also called the Great Compromise."
+    },
+    {
       "id": "consolidation",
       "term": "consolidation",
       "def": "Anti-Federalist word for melting the states into one national government."
+    },
+    {
+      "id": "constitution",
+      "term": "Constitution",
+      "def": "The 1787 frame of government, ratified by state conventions and later amended. The supreme law of the land under Article VI."
+    },
+    {
+      "id": "corruption-of-blood",
+      "term": "corruption of blood",
+      "def": "Old rule that a traitor’s descendants lost inheritance rights. Article III forbids it for treason convictions."
+    },
+    {
+      "id": "democracy",
+      "term": "democracy",
+      "def": "In Publius’s usage, direct rule by the people assembled. He contrasted it with a republic, where the people elect representatives."
+    },
+    {
+      "id": "direct-tax",
+      "term": "direct tax",
+      "def": "A tax on persons or property that, under the original Constitution, had to be apportioned among the states by population. The Sixteenth Amendment freed income taxes from that rule."
+    },
+    {
+      "id": "due-process",
+      "term": "due process",
+      "def": "Fair legal procedure before the government takes life, liberty, or property. Named in the Fifth Amendment (federal) and the Fourteenth (states)."
     },
     {
       "id": "electors",
@@ -46,6 +126,21 @@
       "def": "Publius’s word for vigor in government — especially in the executive — enough to act, not so much as to swallow liberty."
     },
     {
+      "id": "enumerated-powers",
+      "term": "enumerated powers",
+      "def": "Powers listed in the Constitution, especially Article I, Section 8. The federal government is supposed to stay within that list, plus what is necessary and proper to carry it out."
+    },
+    {
+      "id": "equal-protection",
+      "term": "equal protection",
+      "def": "Fourteenth Amendment rule that no state may deny any person the equal protection of the laws."
+    },
+    {
+      "id": "establishment",
+      "term": "establishment",
+      "def": "Government creation or official favor for a religion. The First Amendment bars laws “respecting an establishment of religion.”"
+    },
+    {
       "id": "ex-post-facto",
       "term": "ex post facto",
       "def": "A law that makes past conduct criminal, or raises the penalty after the fact. The Constitution forbids such laws in the criminal field."
@@ -61,14 +156,64 @@
       "def": "A government that is partly national and partly a league of states. Federalist 39 is the classic attempt to sort which parts are which."
     },
     {
+      "id": "federalists",
+      "term": "Federalists",
+      "def": "Supporters of ratifying the 1787 Constitution. Also the later political party around Hamilton; not the same as the Publius essays alone."
+    },
+    {
+      "id": "free-exercise",
+      "term": "free exercise",
+      "def": "The First Amendment’s protection for the practice of religion, paired with the ban on establishment."
+    },
+    {
+      "id": "full-faith-and-credit",
+      "term": "full faith and credit",
+      "def": "Article IV rule that states must respect the public acts, records, and court judgments of other states."
+    },
+    {
+      "id": "general-welfare",
+      "term": "general welfare",
+      "def": "Phrase in the taxing clause and the Articles. Hamilton read it as a broad spending purpose; Madison read it as limited by the listed powers."
+    },
+    {
+      "id": "great-compromise",
+      "term": "Great Compromise",
+      "def": "See Connecticut Compromise."
+    },
+    {
       "id": "habeas-corpus",
       "term": "habeas corpus",
       "def": "A writ that forces the jailer to bring the prisoner before a judge. Article I says it may be suspended only in rebellion or invasion."
     },
     {
+      "id": "high-crimes-and-misdemeanors",
+      "term": "high crimes and misdemeanors",
+      "def": "The Constitution’s open-ended grounds for impeachment, beyond treason and bribery."
+    },
+    {
       "id": "impeachment",
       "term": "impeachment",
       "def": "The House’s accusation of a civil officer; the Senate tries the charge. Conviction removes the person from office."
+    },
+    {
+      "id": "implied-powers",
+      "term": "implied powers",
+      "def": "Powers not named but said to follow from enumerated ones through the necessary-and-proper clause — the bank fight in McCulloch is the classic case."
+    },
+    {
+      "id": "incorporation",
+      "term": "incorporation",
+      "def": "The process by which most of the Bill of Rights came to limit state governments through the Fourteenth Amendment."
+    },
+    {
+      "id": "judicial-review",
+      "term": "judicial review",
+      "def": "The power of courts to refuse to give effect to a law that conflicts with the Constitution. Settled nationally in Marbury v. Madison."
+    },
+    {
+      "id": "jurisdiction",
+      "term": "jurisdiction",
+      "def": "The authority of a court to hear a case. Article III sets the outer bounds of federal jurisdiction."
     },
     {
       "id": "letters-of-marque",
@@ -81,6 +226,11 @@
       "def": "The citizen military of the states, later organized by federal statute. The Second Amendment’s preface names a well regulated militia."
     },
     {
+      "id": "natural-rights",
+      "term": "natural rights",
+      "def": "Rights said to belong to persons by nature or by God, not by gift of government — life, liberty, and the pursuit of happiness in the Declaration’s language."
+    },
+    {
       "id": "necessary-and-proper",
       "term": "necessary and proper",
       "def": "Article I, Section 8, last clause. Congress may make laws needed to carry out its listed powers. How wide “necessary” runs is the old fight."
@@ -89,6 +239,31 @@
       "id": "negative",
       "term": "negative",
       "def": "Eighteenth-century word for a veto. The Convention debated an executive negative on bills, and a national negative on state laws."
+    },
+    {
+      "id": "new-jersey-plan",
+      "term": "New Jersey Plan",
+      "def": "William Paterson’s 1787 plan: keep a single house with equal state votes, and add limited national powers. The small-state answer to Virginia."
+    },
+    {
+      "id": "original-jurisdiction",
+      "term": "original jurisdiction",
+      "def": "Cases a court hears first, not on appeal. The Supreme Court’s original jurisdiction is narrow; most of its work is appellate."
+    },
+    {
+      "id": "pardon",
+      "term": "pardon",
+      "def": "The president’s power to forgive federal offenses, except in cases of impeachment."
+    },
+    {
+      "id": "pocket-veto",
+      "term": "pocket veto",
+      "def": "If Congress adjourns within ten days and the president does not sign a bill, it does not become law."
+    },
+    {
+      "id": "privileges-and-immunities",
+      "term": "privileges and immunities",
+      "def": "Article IV protects citizens of one state when in another. The Fourteenth Amendment’s “privileges or immunities” of U.S. citizens is a different, narrower clause after Slaughter-House."
     },
     {
       "id": "publius",
@@ -101,19 +276,69 @@
       "def": "The number of members who must be present to do business. A majority of each house, unless the Constitution says otherwise."
     },
     {
+      "id": "ratification",
+      "term": "ratification",
+      "def": "Formal approval. The Constitution took effect among states that ratified it in convention; amendments need three-fourths of the states."
+    },
+    {
       "id": "republic",
       "term": "republic",
       "def": "A government in which the people elect others to rule, as Publius uses the word — opposed to a direct democracy."
     },
     {
+      "id": "requisition",
+      "term": "requisition",
+      "def": "Under the Articles, Congress’s request that states pay their share. States often ignored them; that failure drove the tax power in 1787."
+    },
+    {
+      "id": "reserved-powers",
+      "term": "reserved powers",
+      "def": "Powers kept by the states or the people. The Tenth Amendment states the idea: what is not delegated stays undelegated."
+    },
+    {
+      "id": "separation-of-powers",
+      "term": "separation of powers",
+      "def": "Dividing lawmaking, executing, and judging among distinct branches so no one set of hands holds all power."
+    },
+    {
+      "id": "sovereignty",
+      "term": "sovereignty",
+      "def": "Final political authority. The great founding fight was whether sovereignty stayed in the states, shifted to the Union, or was split."
+    },
+    {
+      "id": "standing-army",
+      "term": "standing army",
+      "def": "A permanent peacetime army. Anti-Federalists feared it as a tool of tyranny; the Constitution allows armies but funds them only two years at a time."
+    },
+    {
       "id": "suffrage",
       "term": "suffrage",
-      "def": "The right to vote. The original Constitution mostly left voter qualifications to the states."
+      "def": "The right to vote. The original Constitution mostly left voter qualifications to the states; later amendments barred race, sex, and age (over 18) barriers."
+    },
+    {
+      "id": "supremacy-clause",
+      "term": "supremacy clause",
+      "def": "Article VI: the Constitution, and federal laws and treaties made under it, are the supreme law of the land."
     },
     {
       "id": "three-fifths",
       "term": "three-fifths",
-      "def": "Article I’s rule that three-fifths of “all other persons” — enslaved people — counted toward representation and direct taxes. Repealed in effect by the Fourteenth Amendment."
+      "def": "Article I’s rule that three-fifths of “all other persons” — enslaved people — counted toward representation and direct taxes. The Fourteenth Amendment ended that count."
+    },
+    {
+      "id": "treason",
+      "term": "treason",
+      "def": "The only crime defined in the Constitution: levying war against the United States or adhering to its enemies, with two witnesses or a confession in open court."
+    },
+    {
+      "id": "veto",
+      "term": "veto",
+      "def": "The president’s power to return a bill with objections. Two-thirds of both houses can override. Older texts often call it a “negative.”"
+    },
+    {
+      "id": "virginia-plan",
+      "term": "Virginia Plan",
+      "def": "The large-state opening plan at Philadelphia: a strong national government with both houses weighted by population."
     },
     {
       "id": "well-regulated",
