@@ -168,7 +168,7 @@ button, input { font-family: inherit; color: inherit; }
   cursor: pointer;
 }
 .more-link[aria-pressed="true"] {
-  color: var(--ink);
+  color: var(--gold);
 }
 .more-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
