@@ -1,17 +1,18 @@
 /** Local: stay off. Production: versioned shell. */
-const CACHE = "foundersarchive-v5";
+const CACHE = "foundersarchive-v7";
 
 const SHELL = [
   "/",
   "/about.html",
-  "/styles.css?v=5",
-  "/app.js?v=6",
+  "/styles.css?v=7",
+  "/app.js?v=7",
   "/vendor/fuse.min.js?v=1",
   "/data/documents.json",
   "/data/faq.json",
   "/data/then-now.json",
   "/data/glossary.json",
   "/data/who.json",
+  "/data/originals.json",
   "/manifest.webmanifest",
   "/favicon.ico",
   "/favicon-32.png",

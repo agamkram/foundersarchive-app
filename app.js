@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = 6;
+  var APP_VERSION = 7;
   var THEME_KEY = "fa-theme";
   var STOP = new Set(
     "a an the of to and in for on with at by from as is was be or that this it its are were been being have has had do does did not no nor but if then so than into over after before between through during without within under about against among each every other more most such own same both few many much very can will just also only once here there when where why how what which who whom whose any all shall may must upon their them they our we you his her him she he".split(" ")
@@ -42,6 +42,7 @@
     docs: [],
     byId: {},
     meta: null,
+    originals: null,
     faq: [],
     thenNow: [],
     glossary: [],
@@ -156,7 +157,7 @@
       return { mode: "compare", compare: ids.slice(0, 2), focus: null };
     }
     if (mode === "doc") return { mode: "list", focus: rest, compare: null };
-    if (["list", "faq", "then", "who", "glossary"].indexOf(mode) < 0) {
+    if (["list", "originals", "faq", "then", "who", "glossary"].indexOf(mode) < 0) {
       return { mode: "list", focus: null, compare: null };
     }
     return { mode: mode, focus: rest || null, compare: null };
@@ -663,18 +664,146 @@
       "</div>";
   }
 
+  function originalsById(id) {
+    var items = (state.originals && state.originals.items) || [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === id) return items[i];
+    }
+    return null;
+  }
+
+  function originalsSeries(item) {
+    if (!item || !item.series) return [item].filter(Boolean);
+    return ((state.originals && state.originals.items) || []).filter(function (x) {
+      return x.series === item.series;
+    });
+  }
+
+  function renderOriginals() {
+    listTools.hidden = true;
+    var pack = state.originals;
+    if (!pack || !pack.items || !pack.items.length) {
+      main.innerHTML =
+        '<p class="empty">Original scans are not in this bake yet. Run <code>python3 scripts/fetch-originals.py</code>.</p>';
+      return;
+    }
+
+    var focus = state.focus ? originalsById(state.focus) : null;
+    if (focus) {
+      var series = originalsSeries(focus);
+      var idx = 0;
+      series.forEach(function (p, i) {
+        if (p.id === focus.id) idx = i;
+      });
+      var prev = series[idx - 1];
+      var next = series[idx + 1];
+      var nav = "";
+      if (series.length > 1) {
+        nav =
+          '<div class="orig-nav">' +
+          (prev
+            ? '<a class="btn" href="#originals/' + esc(prev.id) + '">← ' + esc(prev.label || "Prev") + "</a>"
+            : '<span class="btn dead">←</span>') +
+          '<span class="orig-page">' +
+          esc(String(idx + 1)) +
+          " / " +
+          esc(String(series.length)) +
+          "</span>" +
+          (next
+            ? '<a class="btn" href="#originals/' + esc(next.id) + '">' + esc(next.label || "Next") + " →</a>"
+            : '<span class="btn dead">→</span>') +
+          "</div>";
+      }
+      var transcript = focus.docId
+        ? ' · <a href="#doc/' + esc(focus.docId) + '">read the text</a>'
+        : "";
+      main.innerHTML =
+        '<p class="lede"><a href="#originals">All originals</a>' +
+        transcript +
+        "</p><article class=\"orig-view\">" +
+        "<h2>" +
+        esc(focus.title) +
+        "</h2><p class=\"row-lede\">" +
+        esc(focus.note || "") +
+        "</p>" +
+        nav +
+        '<div class="orig-frame"><img src="' +
+        esc(focus.src) +
+        '" alt="' +
+        esc(focus.title) +
+        '" width="' +
+        esc(focus.width) +
+        '" height="' +
+        esc(focus.height) +
+        '" decoding="async" /></div>' +
+        '<p class="source-line">' +
+        esc(focus.source || "National Archives") +
+        ' · <a href="' +
+        esc(focus.fullUrl) +
+        '" target="_blank" rel="noopener">full scan</a></p></article>';
+      return;
+    }
+
+    var html =
+      '<p class="lede">' +
+      esc(pack.note || "National Archives scans of the original parchments.") +
+      "</p>";
+    var groups = [
+      { title: "Declaration of Independence", ids: ["declaration", "declaration-stone"] },
+      {
+        title: "Constitution of the United States",
+        ids: ["constitution-1", "constitution-2", "constitution-3", "constitution-4"],
+      },
+      { title: "Bill of Rights", ids: ["bill-of-rights"] },
+    ];
+    groups.forEach(function (g) {
+      var cards = g.ids
+        .map(function (id) {
+          return originalsById(id);
+        })
+        .filter(Boolean);
+      if (!cards.length) return;
+      html += '<h2 class="group-h">' + esc(g.title) + "</h2><div class=\"orig-grid\">";
+      cards.forEach(function (item) {
+        html +=
+          '<a class="orig-card" href="#originals/' +
+          esc(item.id) +
+          '"><img src="' +
+          esc(item.thumb) +
+          '" alt="" width="360" height="440" loading="lazy" decoding="async" /><span class="orig-card-title">' +
+          esc(item.label || item.title) +
+          "</span></a>";
+      });
+      html += "</div>";
+    });
+    html +=
+      '<p class="source-line">' +
+      esc(pack.credit || "") +
+      (pack.items[0] && pack.items[0].sourceUrl
+        ? ' · <a href="' + esc(pack.items[0].sourceUrl) + '" target="_blank" rel="noopener">downloads</a>'
+        : "") +
+      "</p>";
+    main.innerHTML = html;
+  }
+
   function syncModes() {
     document.querySelectorAll(".more-link[data-mode]").forEach(function (btn) {
       var m = btn.getAttribute("data-mode");
       var on = m === state.mode || (state.mode === "compare" && m === "faq");
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    if (wrap) wrap.classList.toggle("compare-wide", state.mode === "compare");
+    if (wrap) {
+      wrap.classList.toggle(
+        "compare-wide",
+        state.mode === "compare" || state.mode === "originals"
+      );
+    }
   }
 
   function render() {
     syncModes();
     if (state.mode === "list") renderList();
+    else if (state.mode === "originals") renderOriginals();
     else if (state.mode === "faq") renderFaq();
     else if (state.mode === "then") renderThen();
     else if (state.mode === "who") renderWho();
@@ -743,6 +872,9 @@
     json("data/then-now.json"),
     json("data/glossary.json"),
     json("data/who.json"),
+    json("data/originals.json").catch(function () {
+      return { items: [] };
+    }),
   ])
     .then(function (pack) {
       state.meta = pack[0].meta || null;
@@ -754,6 +886,7 @@
       state.thenNow = pack[2].items || [];
       state.glossary = pack[3].items || [];
       state.who = pack[4];
+      state.originals = pack[5] || { items: [] };
       buildFuse();
       document.getElementById("ver").textContent = "v" + APP_VERSION;
       applyHash();
