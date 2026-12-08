@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = 5;
+  var APP_VERSION = 6;
   var THEME_KEY = "fa-theme";
   var STOP = new Set(
     "a an the of to and in for on with at by from as is was be or that this it its are were been being have has had do does did not no nor but if then so than into over after before between through during without within under about against among each every other more most such own same both few many much very can will just also only once here there when where why how what which who whom whose any all shall may must upon their them they our we you his her him she he".split(" ")
