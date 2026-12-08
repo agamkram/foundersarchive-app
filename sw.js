@@ -5,7 +5,7 @@ const SHELL = [
   "/",
   "/about.html",
   "/styles.css?v=7",
-  "/app.js?v=7",
+  "/app.js?v=8",
   "/vendor/fuse.min.js?v=1",
   "/data/documents.json",
   "/data/faq.json",
