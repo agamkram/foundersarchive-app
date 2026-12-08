@@ -4,7 +4,7 @@
   "description": "The founding documents, in order, with the argument that followed.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#121518",
+  "background_color": "#e8eaed",
   "theme_color": "#e8eaed",
   "icons": [
     {

@@ -209,6 +209,13 @@ AMENDMENT_FALLBACKS = {
 }
 
 
+# Avalon drops the hyphen in these compounds ("wellconstructed Union").
+JOINED_COMPOUND_RE = re.compile(
+    r"\b(well|self|ill)(appointed|defen[cs]e|preservation|balanced|constructed|established|informed|regulated|timed|humors)\b",
+    re.I,
+)
+
+
 def clean_text(text: str) -> str:
     """Strip host chrome that survives HTML extraction."""
     if not text:
@@ -219,6 +226,7 @@ def clean_text(text: str) -> str:
         .replace("\xa0", " ")
         .replace("\u200b", "")
     )
+    t = JOINED_COMPOUND_RE.sub(r"\1-\2", t)
     t = re.sub(r'id="mw-content-text"[^>]*>', "", t)
     t = AVALON_NAV_RE.sub("\n", t)
     t = re.sub(r"©\s*2008[\s\S]*$", "", t)
@@ -980,10 +988,25 @@ def bake_convention() -> list[dict]:
     return docs
 
 
+def slim_doc(doc: dict) -> dict:
+    """Drop top-level text when it only repeats the first source."""
+    srcs = doc.get("sources") or []
+    if srcs and doc.get("text") and srcs[0].get("text") == doc["text"]:
+        doc = dict(doc)
+        del doc["text"]
+    return doc
+
+
 def write_json(name: str, payload) -> None:
     DATA.mkdir(parents=True, exist_ok=True)
     path = DATA / name
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if name == "documents.json":
+        payload = dict(payload)
+        payload["documents"] = [slim_doc(d) for d in payload["documents"]]
+        body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    else:
+        body = json.dumps(payload, indent=2, ensure_ascii=False)
+    path.write_text(body + "\n", encoding="utf-8")
     print(f"wrote {path.relative_to(ROOT)}", flush=True)
 
 
@@ -1045,7 +1068,7 @@ def main() -> int:
     write_json("then-now.json", {"items": sorted(THEN_NOW, key=lambda x: (x["year"], x["case"]))})
     write_json(
         "glossary.json",
-        {"items": [{"id": re.sub(r"[^a-z]+", "-", t.lower()), "term": t, "def": d} for t, d in GLOSSARY]},
+        {"items": [{"id": re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-"), "term": t, "def": d} for t, d in GLOSSARY]},
     )
     write_json("who.json", build_who())
     print(f"done {len(docs)} documents in {time.time() - t0:.1f}s", flush=True)

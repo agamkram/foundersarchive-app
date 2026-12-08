@@ -280,6 +280,9 @@ button, input { font-family: inherit; color: inherit; }
 .row:has(.row-date) > .row-body {
   padding-left: calc(var(--date-col) + var(--date-gap));
 }
+@media (max-width: 560px) {
+  .row:has(.row-date) > .row-body { padding-left: 0; }
+}
 
 .pack-body {
   padding: 0 0 0.35rem;
@@ -291,7 +294,8 @@ button, input { font-family: inherit; color: inherit; }
   font-size: 0.75rem;
   color: var(--muted);
 }
-.source-line a { color: var(--accent); }
+.source-line a,
+.lede a { color: var(--accent); }
 
 .tabs {
   display: flex;
@@ -459,6 +463,21 @@ button, input { font-family: inherit; color: inherit; }
 .who-status-signed { color: var(--muted); }
 .who-status-refused { color: var(--gold); }
 .who-status-left { color: var(--muted); }
+.who-read { margin: 0.45rem 0 0; }
+.who-card h3 a,
+.who-table a,
+.who-read a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.who-card h3 a:hover,
+.who-table a:hover,
+.who-read a:hover,
+.who-card h3 a:focus-visible,
+.who-table a:focus-visible,
+.who-read a:focus-visible {
+  text-decoration: underline;
+}
 .who-detail {
   color: var(--muted);
   font-size: 0.82rem;

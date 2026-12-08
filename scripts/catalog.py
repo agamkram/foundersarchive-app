@@ -438,7 +438,7 @@ def build_anti_sources() -> list[dict]:
                 "title": "Objections to This Constitution of Government",
                 "author": "George Mason",
                 "date": "1787-10-07",
-                "series": "Signers who refused",
+                "series": "Delegates who objected",
                 "themes": ["rights", "executive", "judiciary"],
                 "summary": "Mason’s reasons for not signing: no bill of rights, a dangerous executive, a hungry judiciary.",
                 "urls": [
@@ -451,7 +451,7 @@ def build_anti_sources() -> list[dict]:
                 "title": "Letter of Elbridge Gerry to the Massachusetts Legislature",
                 "author": "Elbridge Gerry",
                 "date": "1787-11-03",
-                "series": "Signers who refused",
+                "series": "Delegates who objected",
                 "themes": ["rights", "ratification"],
                 "summary": "Gerry will not sign: rights are unguarded, and the line between national and state power is not drawn.",
                 "urls": [
@@ -464,7 +464,7 @@ def build_anti_sources() -> list[dict]:
                 "title": "Genuine Information",
                 "author": "Luther Martin",
                 "date": "1787-12-28",
-                "series": "Signers who refused",
+                "series": "Delegates who objected",
                 "themes": ["convention", "states", "consolidation"],
                 "summary": "Maryland’s attorney general reports what he saw in Philadelphia: a national plan sold as federal.",
                 "urls": [
@@ -486,5 +486,5 @@ ANTI_SERIES_ORDER = [
     "Centinel",
     "Agrippa",
     "John DeWitt",
-    "Signers who refused",
+    "Delegates who objected",
 ]

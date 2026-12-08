@@ -262,7 +262,7 @@ FLAGS = [
         "stars": 48,
         "start": "1912",
         "end": "1959",
-        "note": "New Mexico and Arizona. The longest-serving star pattern until Alaska and Hawaii.",
+        "note": "New Mexico and Arizona. Flew for 47 years, the longest of any pattern until the 50-star flag passed it in 2007.",
         "titles": ["File:Flag of the United States (1912-1959).svg", "File:Flag of the United States (1912–1959).svg"],
     },
     {
@@ -343,7 +343,7 @@ def main() -> int:
             time.sleep(1.5)
             continue
         print(f"  {title} -> {dest.name} ({dest.stat().st_size} B)", flush=True)
-        years = spec["start"] if spec["end"] == "present" else f"{spec['start']}–{spec['end']}"
+        years = f"{spec['start']}–today" if spec["end"] == "present" else f"{spec['start']}–{spec['end']}"
         items.append(
             {
                 "id": spec["id"],

@@ -303,26 +303,26 @@
     {
       "id": "mason",
       "pen": "George Mason",
-      "attributed": "Signed his own name",
-      "series": "Signers who refused",
+      "attributed": "Wrote under his own name",
+      "series": "Delegates who objected",
       "firstId": "mason-objections",
       "note": "Convention delegate who refused to sign without a bill of rights."
     },
     {
       "id": "gerry",
       "pen": "Elbridge Gerry",
-      "attributed": "Signed his own name",
-      "series": "Signers who refused",
+      "attributed": "Wrote under his own name",
+      "series": "Delegates who objected",
       "firstId": "gerry-objections",
       "note": "Massachusetts delegate; refused to sign and explained why to his state."
     },
     {
       "id": "luther-martin",
       "pen": "Luther Martin",
-      "attributed": "Signed his own name",
-      "series": "Signers who refused",
+      "attributed": "Wrote under his own name",
+      "series": "Delegates who objected",
       "firstId": "luther-martin",
-      "note": "Maryland attorney general; left Philadelphia and published Genuine Information."
+      "note": "Maryland attorney general; left Philadelphia before the signing and published Genuine Information."
     }
   ],
   "charterVoices": [
