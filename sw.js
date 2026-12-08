@@ -4,7 +4,7 @@ const CACHE = "foundersarchive-v19";
 const SHELL = [
   "/",
   "/about.html",
-  "/styles.css?v=17",
+  "/styles.css?v=19",
   "/app.js?v=19",
   "/vendor/fuse.min.js?v=1",
   "/data/documents.json",
