@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = 8;
+  var APP_VERSION = 9;
   var THEME_KEY = "fa-theme";
   var STOP = new Set(
     "a an the of to and in for on with at by from as is was be or that this it its are were been being have has had do does did not no nor but if then so than into over after before between through during without within under about against among each every other more most such own same both few many much very can will just also only once here there when where why how what which who whom whose any all shall may must upon their them they our we you his her him she he".split(" ")
@@ -43,6 +43,7 @@
     byId: {},
     meta: null,
     originals: null,
+    flags: null,
     faq: [],
     thenNow: [],
     glossary: [],
@@ -157,7 +158,7 @@
       return { mode: "compare", compare: ids.slice(0, 2), focus: null };
     }
     if (mode === "doc") return { mode: "list", focus: rest, compare: null };
-    if (["list", "originals", "faq", "then", "who", "glossary"].indexOf(mode) < 0) {
+    if (["list", "originals", "flags", "faq", "then", "who", "glossary"].indexOf(mode) < 0) {
       return { mode: "list", focus: null, compare: null };
     }
     return { mode: mode, focus: rest || null, compare: null };
@@ -786,6 +787,94 @@
     main.innerHTML = html;
   }
 
+  function flagsById(id) {
+    var items = (state.flags && state.flags.items) || [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === id) return items[i];
+    }
+    return null;
+  }
+
+  function renderFlags() {
+    listTools.hidden = true;
+    var pack = state.flags;
+    if (!pack || !pack.items || !pack.items.length) {
+      main.innerHTML =
+        '<p class="empty">Flags are not in this bake yet. Run <code>python3 scripts/fetch-flags.py</code>.</p>';
+      return;
+    }
+    var items = pack.items;
+    var focus = state.focus ? flagsById(state.focus) : null;
+    if (focus) {
+      var idx = 0;
+      items.forEach(function (f, i) {
+        if (f.id === focus.id) idx = i;
+      });
+      var prev = items[idx - 1];
+      var next = items[idx + 1];
+      main.innerHTML =
+        '<p class="lede"><a href="#flags">All flags</a></p>' +
+        '<article class="flag-view">' +
+        "<h2>" +
+        esc(focus.title) +
+        "</h2>" +
+        '<p class="row-lede">' +
+        esc(focus.years) +
+        (focus.stars ? " · " + esc(String(focus.stars)) + " stars" : "") +
+        "</p>" +
+        '<p class="row-lede">' +
+        esc(focus.note || "") +
+        "</p>" +
+        '<div class="orig-nav">' +
+        (prev
+          ? '<a class="btn" href="#flags/' + esc(prev.id) + '">← ' + esc(prev.years) + "</a>"
+          : '<span class="btn dead">←</span>') +
+        '<span class="orig-page">' +
+        esc(String(idx + 1)) +
+        " / " +
+        esc(String(items.length)) +
+        "</span>" +
+        (next
+          ? '<a class="btn" href="#flags/' + esc(next.id) + '">' + esc(next.years) + " →</a>"
+          : '<span class="btn dead">→</span>') +
+        "</div>" +
+        '<div class="flag-frame"><img src="' +
+        esc(focus.src) +
+        '" alt="' +
+        esc(focus.title) +
+        '" decoding="async" /></div>' +
+        '<p class="source-line">' +
+        esc(focus.source || "Wikimedia Commons") +
+        (focus.sourceUrl
+          ? ' · <a href="' + esc(focus.sourceUrl) + '" target="_blank" rel="noopener">source</a>'
+          : "") +
+        "</p></article>";
+      return;
+    }
+
+    var html =
+      '<p class="lede">' +
+      esc(pack.note || "United States flags from the founding era to today.") +
+      "</p><div class=\"flag-grid\">";
+    items.forEach(function (item) {
+      html +=
+        '<a class="flag-card" href="#flags/' +
+        esc(item.id) +
+        '"><span class="flag-card-flag"><img src="' +
+        esc(item.src) +
+        '" alt="" loading="lazy" decoding="async" /></span><span class="flag-card-years">' +
+        esc(item.years) +
+        "</span><span class=\"flag-card-title\">" +
+        esc(item.title) +
+        "</span></a>";
+    });
+    html +=
+      "</div><p class=\"source-line\">" +
+      esc(pack.credit || "") +
+      "</p>";
+    main.innerHTML = html;
+  }
+
   function syncModes() {
     document.querySelectorAll(".more-link[data-mode]").forEach(function (btn) {
       var m = btn.getAttribute("data-mode");
@@ -795,7 +884,7 @@
     if (wrap) {
       wrap.classList.toggle(
         "compare-wide",
-        state.mode === "compare" || state.mode === "originals"
+        state.mode === "compare" || state.mode === "originals" || state.mode === "flags"
       );
     }
   }
@@ -804,6 +893,7 @@
     syncModes();
     if (state.mode === "list") renderList();
     else if (state.mode === "originals") renderOriginals();
+    else if (state.mode === "flags") renderFlags();
     else if (state.mode === "faq") renderFaq();
     else if (state.mode === "then") renderThen();
     else if (state.mode === "who") renderWho();
@@ -875,6 +965,9 @@
     json("data/originals.json").catch(function () {
       return { items: [] };
     }),
+    json("data/flags.json").catch(function () {
+      return { items: [] };
+    }),
   ])
     .then(function (pack) {
       state.meta = pack[0].meta || null;
@@ -887,6 +980,7 @@
       state.glossary = pack[3].items || [];
       state.who = pack[4];
       state.originals = pack[5] || { items: [] };
+      state.flags = pack[6] || { items: [] };
       buildFuse();
       document.getElementById("ver").textContent = "v" + APP_VERSION;
       applyHash();
